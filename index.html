@@ -422,13 +422,54 @@ table.cal:not(.big) .k{flex:1 1 0;width:auto;white-space:nowrap}
 table.cal:not(.big) th:last-child,table.cal:not(.big) .ct:empty{display:none}
 table.cal:not(.big) .ct{flex:0 0 100%;padding:4px 8px 8px 47px;line-height:1.55}
 }
+/* 活動照片分頁 */
+.evhero{display:block;position:relative;border-radius:14px;overflow:hidden;margin:10px 0 6px;background:var(--ink)}
+.evhero img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 62%;animation:evz 1.2s ease-out both}
+@keyframes evz{from{transform:scale(1.06);opacity:.4}to{transform:none;opacity:1}}
+.evcap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:38px 18px 12px;background:linear-gradient(transparent,rgba(43,31,20,.85));color:#fff}
+.evcap b{font-family:"Noto Serif TC",Georgia,serif;font-size:26px;margin-right:6px}
+.evcap span{background:rgba(255,232,115,.95);color:var(--ink);border-radius:99px;padding:0 12px;font-weight:700;font-size:15px}
+.evg .ph img{aspect-ratio:4/3;object-fit:cover}
+.evg .ph video{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#000}
+.evv{font-style:normal;background:var(--red);color:#fff;border-radius:4px;padding:0 6px;font-size:12.5px;font-weight:700;margin-right:6px}
+@media (max-width:560px){.evhero img{aspect-ratio:16/10}.evcap{padding:30px 10px 8px;gap:6px}.evcap b{font-size:20px;flex:0 0 100%}.evcap span{font-size:13px;padding:0 9px}}
+@media (prefers-reduced-motion:reduce){.evhero img{animation:none}}
+.cal .pph{display:block;color:var(--red);font-size:1em}
+.cal .ppc{display:block;font-size:13.5px;color:var(--mute);margin:0 0 4px}
+.pns{display:flex;flex-wrap:wrap;gap:5px 6px}
+.pns i{font-style:normal;font-size:14.5px;line-height:1.5;white-space:nowrap;background:var(--sand);border-radius:4px;padding:0 6px;color:var(--sub)}
+.evp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px 12px;margin:8px 0 4px}
+.evp b{font-family:"Noto Serif TC",Georgia,serif;font-size:21px;color:var(--red);margin-right:10px}
+.evp .evn{font-size:14.5px;color:var(--mute)}
+.evp .pns{margin-top:6px}
+.evp .evs{display:inline-block;font-size:14.5px;color:var(--mute);margin-right:12px}
+.evp .evs strong{display:inline-block;margin-left:6px;background:var(--ink);color:#FFE873;border-radius:99px;padding:1px 14px;font-family:"Noto Serif TC",Georgia,serif;font-size:18px;letter-spacing:1px}
+@media (max-width:560px){.evp b,.evp .evs{display:block;margin:0 0 4px}}
+.cal .td .sm{display:block;font-size:.76em;line-height:1.5;margin:2px 0 4px}
+.evt{display:flex;gap:18px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:16px 20px;margin:10px 0 8px}
+.evt100{flex:0 0 auto;text-align:center;padding-right:18px;border-right:1px solid rgba(255,255,255,.25)}
+.evt100 b{display:block;font-family:Georgia,serif;font-size:64px;line-height:1;color:#FFE873;animation:evpop .9s ease-out both}
+@keyframes evpop{from{transform:scale(.5);opacity:0}60%{transform:scale(1.12)}to{transform:none;opacity:1}}
+.evt100 span{font-size:15px}
+.evtx p{margin:0 0 3px;font-size:17px;line-height:1.6}
+.evtx p b{color:#FFE873}
+.evtx .evw{margin-top:8px;font-family:"Noto Serif TC",Georgia,serif;font-size:21px;font-weight:700;color:#FFE873}
+@media (max-width:560px){.evt{display:block;padding:14px 16px}.evt100{border:0;padding:0 0 8px;text-align:left}.evt100 b{display:inline;font-size:48px;margin-right:8px}.evtx p{font-size:15.5px}.evtx .evw{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.evt100 b{animation:none}}
+.evtx .evh{font-weight:700;font-size:19px;margin-bottom:6px}
+.evtx p{animation:evpop2 .55s cubic-bezier(.2,1.5,.4,1) both}
+.evtx p:nth-child(1){animation-delay:.5s}.evtx p:nth-child(2){animation-delay:.9s}.evtx p:nth-child(3){animation-delay:1.3s}.evtx p:nth-child(4){animation-delay:1.7s}.evtx p:nth-child(5){animation-delay:2.1s}.evtx p:nth-child(6){animation-delay:2.6s}.evtx p:nth-child(7){animation-delay:3.1s}
+.evtx .evw+.evw{margin-top:2px}
+@keyframes evpop2{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+.evt{animation:evpop2 .6s cubic-bezier(.2,1.4,.4,1) both}
+@media (prefers-reduced-motion:reduce){.evt,.evtx p{animation:none}}
 </style>
 </head>
 <body>
 <header class="bar">
 <div class="bt">政大 EMBA 戈22</div>
 <nav class="nav" role="tablist" aria-label="選擇要看的頁面">
-<button role="tab" data-g="top">首頁</button><button role="tab" data-g="org">組織圖</button><button role="tab" data-g="goal">團隊目標</button><button role="tab" data-g="cal">行事曆</button><button role="tab" data-g="week">每週訓練時間</button><button role="tab" data-g="video">教學影片</button><button role="tab" data-g="med">醫療保險</button><button role="tab" data-g="res">照片與 Slogan</button><button role="tab" data-g="line">LINE 宣傳文與 PDF</button>
+<button role="tab" data-g="top">首頁</button><button role="tab" data-g="org">組織圖</button><button role="tab" data-g="goal">團隊目標</button><button role="tab" data-g="cal">行事曆</button><button role="tab" data-g="week">每週訓練時間</button><button role="tab" data-g="video">教學影片</button><button role="tab" data-g="med">醫療保險</button><button role="tab" data-g="act">活動照片</button><button role="tab" data-g="res">照片與 Slogan</button><button role="tab" data-g="line">LINE 宣傳文與 PDF</button>
 </nav>
 </header>
 <div class="wrap">
@@ -493,7 +534,7 @@ table.cal:not(.big) .ct{flex:0 0 100%;padding:4px 8px 8px 47px;line-height:1.55}
 <p class="kicker"><span class="tag2 t-org">行事曆</span>大項</p>
 <h2>行事曆：<span class="sb">12/5 開練</span>、<span class="sc">2/20 海選（暫定）</span>、9/27 出征</h2>
 <table class="cal big"><tr><th class="mm">月份</th><th class="d2">日期</th><th>大項</th><th class="td">待辦事項（這天之前完成）</th><th class="pp">參與人員</th></tr>
-<tr class=""><td class="mm">2026 年 11 月</td><td class="d2">11/29（日）</td><td><b>07:00</b>　戈友回娘家：政大操場／後山跑步<br><b>11:30–13:30</b>　新生始業式：戈22 到各班宣傳</td><td class="td">招生手牌<span class="who">（Sisy）</span><br>易立牌<span class="who">（Sisy）</span><a class="th" href="img/rollup.jpg" target="_blank" rel="noopener"><img src="img/rollup.jpg" alt="易立牌設計稿" loading="lazy"></a><br>戈壁 LOGO<span class="who">（David）</span><br><s class="off">介紹文件及影片（David）</s> <span class="done">已完成</span><br>裝備搬到政大樂活營<span class="who">（會長）</span><br><s class="off">與班聯會 Eric 合作，到班上推銷（David）</s><br><span class="memo">只能由學生會代表推銷，或用立牌</span></td><td class="pp"></td></tr>
+<tr class=""><td class="mm">2026 年 11 月</td><td class="d2">11/29（日）</td><td><b>07:00</b>　戈友回娘家：政大操場／後山跑步<br><b>11:30–13:30</b>　新生始業式：戈22 到各班宣傳</td><td class="td"><a class="tlk" href="#act">活動照片與影片 20 則 →</a><br><span class="sm"><s class="off">招生手牌（Sisy）</s> <span class="done">已完成</span><br><s class="off">易立牌（Sisy）</s> <span class="done">已完成</span><br><s class="off">戈壁 LOGO（David）</s> <span class="done">已完成</span><br><s class="off">介紹文件及影片（David）</s> <span class="done">已完成</span><br><s class="off">與班聯會 Eric 合作，到班上推銷（David）</s></span>裝備搬到政大樂活營<span class="who">（會長）</span></td><td class="pp"><b class="pph">黃院長帶隊招生</b><span class="ppc">共 23 人</span></td></tr>
 <tr class="hot"><td class="mm">12 月</td><td class="d2">12/5（六）</td><td><b>週六團練開始</b>，之後每週六 06:00</td><td class="td"></td><td class="pp"></td></tr>
 <tr class=""><td class="mm"></td><td class="d2">12/15（二）</td><td></td><td class="td">拍照用的立牌，要重新設計<span class="who">（Sisy）</span><a class="th" href="img/sign.jpg?v=2" target="_blank" rel="noopener"><img src="img/sign.jpg?v=2" alt="戈21 的立牌，參考用" loading="lazy"></a></td><td class="pp"></td></tr>
 <tr class=""><td class="mm"></td><td class="d2">整個月</td><td></td><td class="td">募款<br><span class="imp">海選（2/20）報名準備</span></td><td class="pp"></td></tr>
@@ -944,6 +985,21 @@ table.cal:not(.big) .ct{flex:0 0 100%;padding:4px 8px 8px 47px;line-height:1.55}
 </details>
 <p class="note">依保險公司提供的條款第 5、6 條與線上理賠流程圖整理；其他條款與保額以正式保單為準。</p>
 <div class="foot"><span>政大 EMBA 戈22 ｜ 2026-11-25</span><span></span></div>
+</section>
+
+<section class="slide" id="act" data-g="act">
+<p class="kicker"><span class="tag2 t-org">活動照片</span>2026-11-29</p>
+<h2>11/29　戈友回娘家、新生始業式</h2>
+<a class="evhero" href="img/1129/08.jpg" target="_blank" rel="noopener"><img src="img/1129/08.jpg" alt="11/29 操場大合照" loading="lazy"><span class="evcap"><b>11/29（日）</b><span>23 人參與</span><span>18 張照片</span><span>2 支影片</span></span></a>
+<div class="evt"><div class="evt100"><b>100</b><span>位新生加入</span></div><div class="evtx"><p class="evh">🎉 11/29 新生始業式，戈22 一口氣招募到 100 位新生！</p><p>首先，最要謝謝 <b>Sisy 學姊</b>，從手牌、易立牌到現場大小事，全靠學姊一手張羅！</p><p><b>Jessie 學姊</b>發揮超強人氣，事先號召這麼多學長姊熱情支援！</p><p>加上<b>黃院長</b>親自帶隊、大力加持，<b>會長</b>也到場站台，還有每一位熱情參與的學長姊，大家一起為戈22 衝出好成績！</p><p>因為有大家的齊心協力，才能創造今天的成果！❤️</p><p class="evw">期待這 100 位新夥伴，100% 都能加入戈22，一起挑戰戈壁！</p><p class="evw">🔥 戈22，獨一無二！一起出發，一起到達！</p></div></div>
+<div class="evp"><b>黃院長帶隊招生</b><span class="evs">招生口號<strong>戈22 獨一無二</strong></span><span class="evn">參與人員 23 人</span><span class="pns"><i>黃院長</i><i>Alfred（全企）</i><i>David（文科資）</i><i>Jessie（國金）</i><i>🌲（文科資）</i><i>阿浪（華商）</i><i>美琪（生醫）</i><i>靜潔（國金）</i><i>Ken（國金）</i><i>魚戈（全企）</i><i>黑皮（全企）</i><i>漢意（文科資）</i><i>BC（文科資）</i><i>熊大（23 國金，戈19）</i><i>豆爸</i><i>豆媽</i><i>韶庭</i><i>JERRY</i><i>昌龍（文科資）</i><i>家溱（生醫）</i><i>尊寧（文科資）</i><i>Sam Wang</i><i>紋菁（生醫）</i></span></div>
+<p class="note">點照片看大圖，按「下載」存下來，檔名已編號命名。之後的活動會加在這一頁的最上面。</p>
+<h3 class="vh">早上：戈友回娘家<small>07:00　政大操場、後山跑步</small></h3>
+<div class="phs evg"><figure class="ph"><a href="img/1129/01.jpg" target="_blank" rel="noopener"><img src="img/1129/01_s.jpg" alt="後山跑步：隊伍出發" width="640" height="480" loading="lazy"></a><figcaption><span>1　後山跑步：隊伍出發</span><a href="img/1129/01.jpg" download="戈22_1129_01_後山跑步_隊伍出發.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/02.jpg" target="_blank" rel="noopener"><img src="img/1129/02_s.jpg" alt="後山跑步：沿山壁前進" width="640" height="480" loading="lazy"></a><figcaption><span>2　後山跑步：沿山壁前進</span><a href="img/1129/02.jpg" download="戈22_1129_02_後山跑步_沿山壁前進.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/03.jpg" target="_blank" rel="noopener"><img src="img/1129/03_s.jpg" alt="後山跑步：樹蔭下的隊伍" width="640" height="480" loading="lazy"></a><figcaption><span>3　後山跑步：樹蔭下的隊伍</span><a href="img/1129/03.jpg" download="戈22_1129_03_後山跑步_樹蔭下的隊伍.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/04.jpg" target="_blank" rel="noopener"><img src="img/1129/04_s.jpg" alt="後山跑步：轉彎上坡" width="640" height="480" loading="lazy"></a><figcaption><span>4　後山跑步：轉彎上坡</span><a href="img/1129/04.jpg" download="戈22_1129_04_後山跑步_轉彎上坡.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/05.jpg" target="_blank" rel="noopener"><img src="img/1129/05_s.jpg" alt="操場跑步" width="480" height="640" loading="lazy"></a><figcaption><span>5　操場跑步</span><a href="img/1129/05.jpg" download="戈22_1129_05_操場跑步.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/06.jpg" target="_blank" rel="noopener"><img src="img/1129/06_s.jpg" alt="操場邊做肌力" width="480" height="640" loading="lazy"></a><figcaption><span>6　操場邊做肌力</span><a href="img/1129/06.jpg" download="戈22_1129_06_操場邊做肌力.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/07.jpg" target="_blank" rel="noopener"><img src="img/1129/07_s.jpg" alt="司令台前大合照" width="640" height="480" loading="lazy"></a><figcaption><span>7　司令台前大合照</span><a href="img/1129/07.jpg" download="戈22_1129_07_司令台前大合照.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/08.jpg" target="_blank" rel="noopener"><img src="img/1129/08_s.jpg" alt="操場大合照" width="640" height="480" loading="lazy"></a><figcaption><span>8　操場大合照</span><a href="img/1129/08.jpg" download="戈22_1129_08_操場大合照.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/09.jpg" target="_blank" rel="noopener"><img src="img/1129/09_s.jpg" alt="操場合照：體育館前" width="640" height="480" loading="lazy"></a><figcaption><span>9　操場合照：體育館前</span><a href="img/1129/09.jpg" download="戈22_1129_09_操場合照_體育館前.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/10.jpg" target="_blank" rel="noopener"><img src="img/1129/10_s.jpg" alt="操場合照：跑道上" width="640" height="480" loading="lazy"></a><figcaption><span>10　操場合照：跑道上</span><a href="img/1129/10.jpg" download="戈22_1129_10_操場合照_跑道上.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/11.jpg" target="_blank" rel="noopener"><img src="img/1129/11_s.jpg" alt="跑後早餐聚會" width="640" height="480" loading="lazy"></a><figcaption><span>11　跑後早餐聚會</span><a href="img/1129/11.jpg" download="戈22_1129_11_跑後早餐聚會.jpg">下載</a></figcaption></figure><figure class="ph"><video controls preload="none" playsinline poster="img/1129/12_s.jpg" src="img/1129/12.mp4"></video><figcaption><span>12　<i class="evv">影片</i>後山跑步</span><a href="img/1129/12.mp4" download="戈22_1129_12_影片_後山跑步.mp4">下載</a></figcaption></figure></div>
+<h3 class="vh">中午：新生始業式宣傳<small>11:30–13:30　手牌、易立牌</small></h3>
+<div class="phs evg"><figure class="ph"><a href="img/1129/13.jpg" target="_blank" rel="noopener"><img src="img/1129/13_s.jpg" alt="校門碑前大合照" width="640" height="480" loading="lazy"></a><figcaption><span>13　校門碑前大合照</span><a href="img/1129/13.jpg" download="戈22_1129_13_校門碑前大合照.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/14.jpg" target="_blank" rel="noopener"><img src="img/1129/14_s.jpg" alt="易立牌實景" width="480" height="640" loading="lazy"></a><figcaption><span>14　易立牌實景</span><a href="img/1129/14.jpg" download="戈22_1129_14_易立牌實景.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/15.jpg" target="_blank" rel="noopener"><img src="img/1129/15_s.jpg" alt="會場手牌合照" width="640" height="480" loading="lazy"></a><figcaption><span>15　會場手牌合照</span><a href="img/1129/15.jpg" download="戈22_1129_15_會場手牌合照.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/16.jpg" target="_blank" rel="noopener"><img src="img/1129/16_s.jpg" alt="手牌合照" width="640" height="480" loading="lazy"></a><figcaption><span>16　手牌合照</span><a href="img/1129/16.jpg" download="戈22_1129_16_手牌合照.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/17.jpg" target="_blank" rel="noopener"><img src="img/1129/17_s.jpg" alt="手牌大合照" width="640" height="480" loading="lazy"></a><figcaption><span>17　手牌大合照</span><a href="img/1129/17.jpg" download="戈22_1129_17_手牌大合照.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/18.jpg" target="_blank" rel="noopener"><img src="img/1129/18_s.jpg" alt="手牌自拍合照" width="640" height="480" loading="lazy"></a><figcaption><span>18　手牌自拍合照</span><a href="img/1129/18.jpg" download="戈22_1129_18_手牌自拍合照.jpg">下載</a></figcaption></figure><figure class="ph"><a href="img/1129/19.jpg" target="_blank" rel="noopener"><img src="img/1129/19_s.jpg" alt="出發前集合說明" width="640" height="480" loading="lazy"></a><figcaption><span>19　出發前集合說明</span><a href="img/1129/19.jpg" download="戈22_1129_19_出發前集合說明.jpg">下載</a></figcaption></figure><figure class="ph"><video controls preload="none" playsinline poster="img/1129/20_s.jpg" src="img/1129/20.mp4"></video><figcaption><span>20　<i class="evv">影片</i>校門碑前大合照</span><a href="img/1129/20.mp4" download="戈22_1129_20_影片_校門碑前大合照.mp4">下載</a></figcaption></figure></div>
+<p class="note">照片裡有隊友與師長，轉貼時請留意場合。</p>
+<div class="foot"><span>政大 EMBA 戈22 ｜ 2026-11-29</span><span></span></div>
 </section>
 
 <section class="slide" id="res" data-g="res">
