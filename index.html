@@ -137,6 +137,10 @@ table.cal{font-size:17px}.cal th{font-size:15px}.cal .k .day{font-size:14.5px}.c
 .nav button:hover{background:var(--sand)}
 .nav button[aria-selected="true"]{background:var(--org);border-color:var(--org);color:#fff}
 .nav button:focus-visible{outline:3px solid #FFE873;outline-offset:2px}
+.navar{display:none}
+@media (max-width:560px){.navar{display:flex;position:absolute;top:0;bottom:0;width:46px;align-items:center;border:0;padding:0 6px;color:#FFE873;font:700 28px/1 Arial,sans-serif;cursor:pointer;z-index:1}.navar.r{right:0;justify-content:flex-end;background:linear-gradient(90deg,rgba(43,31,20,0),var(--ink) 55%);animation:navnudge 1.6s ease-in-out 3}.navar.l{left:0;justify-content:flex-start;background:linear-gradient(270deg,rgba(43,31,20,0),var(--ink) 55%)}.navar[hidden]{display:none}}
+@keyframes navnudge{0%,100%{padding-right:6px}50%{padding-right:0}}
+@media (prefers-reduced-motion:reduce){.navar.r{animation:none}}
 .js .slide{display:none}.js .slide.on{display:block}
 .slide{scroll-margin-top:110px}
 @media (max-width:560px){.bar{padding:6px 8px 8px}.bar .bt{display:none}.bar .nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}.nav button{font-size:15px;padding:5px 12px;white-space:nowrap;flex:0 0 auto}}
@@ -630,6 +634,7 @@ table.cal:not(.big) .ct{flex:0 0 100%;padding:4px 8px 8px 47px;line-height:1.55}
 <nav class="nav" role="tablist" aria-label="選擇要看的頁面">
 <button role="tab" data-g="top">首頁</button><button role="tab" data-g="act">活動照片</button><button role="tab" data-g="org">組織圖</button><button role="tab" data-g="goal">團隊目標</button><button role="tab" data-g="cal">行事曆</button><button role="tab" data-g="hx">海選</button><button role="tab" data-g="week">每週訓練時間</button><button role="tab" data-g="video">教學影片-運動</button><button role="tab" data-g="app">教學影片-NCCU GobiTrack App</button><button role="tab" data-g="med">醫療保險</button><button role="tab" data-g="res">照片與 Slogan</button><button role="tab" data-g="line">LINE 宣傳文與 PDF</button>
 </nav>
+<button type="button" class="navar l" aria-label="往左看其他分頁" hidden>‹</button><button type="button" class="navar r" aria-label="往右還有其他分頁">›</button>
 </header>
 <div class="wrap">
 <section class="slide cover" id="top" data-g="top">
@@ -1433,10 +1438,16 @@ iPhone：https://apps.apple.com/tw/app/nccu-gobitrack/id6828919860
   var tabs=[].slice.call(document.querySelectorAll('.nav button'));
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var ids=tabs.map(function(b){return b.getAttribute('data-g');});
+  var nv=document.querySelector('.bar .nav'),al=document.querySelector('.navar.l'),ar=document.querySelector('.navar.r');
+  function upd(){var m=nv.scrollWidth-nv.clientWidth;al.hidden=nv.scrollLeft<8;ar.hidden=nv.scrollLeft>m-8;}
+  nv.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);window.addEventListener('load',upd);
+  al.addEventListener('click',function(){nv.scrollBy({left:-nv.clientWidth*.7,behavior:'smooth'});});
+  ar.addEventListener('click',function(){nv.scrollBy({left:nv.clientWidth*.7,behavior:'smooth'});});
   function show(g,push){
     var sub=null;if(g==='hxwork'){sub=g;g='hx';}else if(g==='act1129'){sub=g;g='act';}
     if(ids.indexOf(g)<0)g='top';
     tabs.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-g')===g?'true':'false');});
+    var cur=tabs[ids.indexOf(g)];if(cur&&nv.scrollWidth>nv.clientWidth){nv.scrollLeft=cur.offsetLeft-nv.clientWidth/2+cur.offsetWidth/2;}upd();
     slides.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-g')===g);});
     if(push){try{history.replaceState(null,'','#'+g);}catch(e){} window.scrollTo(0,0);}
     if(sub){setTimeout(function(){var e=document.getElementById(sub);if(e)e.scrollIntoView();},120);}
