@@ -143,6 +143,7 @@ table.cal{font-size:17px}.cal th{font-size:15px}.cal .k .day{font-size:14.5px}.c
 @media (prefers-reduced-motion:reduce){.navar.r{animation:none}}
 .js .slide{display:none}.js .slide.on{display:block}
 .slide{scroll-margin-top:110px}
+.wk-btns{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}.wk-btns .btn.wk-line{background:#06c755}.wk-btns .btn.wk-dl{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}.wk-img{display:block;max-width:720px;margin:0 auto 12px;border-radius:12px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.22)}.wk-img img{display:block;width:100%;height:auto}
 @media (max-width:560px){.bar{padding:6px 8px 8px}.bar .bt{display:none}.bar .nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}.nav button{font-size:15px;padding:5px 12px;white-space:nowrap;flex:0 0 auto}}
 @media print{.bar{display:none}.js .slide{display:block}}
 .vh{font-family:"Noto Serif TC",Georgia,serif;font-size:32px;line-height:1.3;margin:38px 0 14px;padding-left:14px;border-left:8px solid var(--org)}
@@ -652,7 +653,7 @@ table.cal:not(.big) .ct{flex:0 0 100%;padding:4px 8px 8px 47px;line-height:1.55}
 <header class="bar">
 <div class="bt">政大 EMBA 戈22</div>
 <nav class="nav" role="tablist" aria-label="選擇要看的頁面">
-<button role="tab" data-g="top">首頁</button><button role="tab" data-g="fee">費用</button><button role="tab" data-g="act">活動照片</button><button role="tab" data-g="org">組織圖</button><button role="tab" data-g="goal">團隊目標</button><button role="tab" data-g="cal">行事曆</button><button role="tab" data-g="hx">海選</button><button role="tab" data-g="week">每週訓練時間</button><button role="tab" data-g="video">教學影片-運動</button><button role="tab" data-g="app">教學影片-NCCU GobiTrack App</button><button role="tab" data-g="med">醫療保險</button><button role="tab" data-g="res">照片與 Slogan</button><button role="tab" data-g="line">LINE 宣傳文與 PDF</button>
+<button role="tab" data-g="top">首頁</button><button role="tab" data-g="news">週報</button><button role="tab" data-g="fee">費用</button><button role="tab" data-g="act">活動照片</button><button role="tab" data-g="org">組織圖</button><button role="tab" data-g="goal">團隊目標</button><button role="tab" data-g="cal">行事曆</button><button role="tab" data-g="hx">海選</button><button role="tab" data-g="week">每週訓練時間</button><button role="tab" data-g="video">教學影片-運動</button><button role="tab" data-g="app">教學影片-NCCU GobiTrack App</button><button role="tab" data-g="med">醫療保險</button><button role="tab" data-g="res">照片與 Slogan</button><button role="tab" data-g="line">LINE 宣傳文與 PDF</button>
 </nav>
 <button type="button" class="navar l" aria-label="往左看其他分頁" hidden>‹</button><button type="button" class="navar r" aria-label="往右還有其他分頁">›</button>
 </header>
@@ -712,6 +713,16 @@ table.cal:not(.big) .ct{flex:0 0 100%;padding:4px 8px 8px 47px;line-height:1.55}
 <a class="lk yt2" href="https://www.youtube.com/@政大EMBA戈壁" target="_blank" rel="noopener"><img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGCAIAAAAG+WgKAAAEI0lEQVR4nO3dy40UMQBAQUCkwJ0AyD8SAuBOEMMdS2BZz27PquqI5tO7+2Rhudv+/Hq9PkHny9MXwEcjKWKSIiYpYpIiJilikiImKWKSIiYpYpIi9nXmRT++f9t9Hf/w89fvv/5lvJ6Z13zUbz9pvJ6RUYqYpIhJipikiEmK2NSMbzTzP/81azOamXc9O3ebuZ5nP2e09rMbpYhJipikiEmKmKSILc74Rmuzg7XZytrcbc3aHHDtXdVPcfJvMTJKEZMUMUkRkxQxSRHLZnwnVbOnZ1fH9s1Sn2WUIiYpYpIiJilikiL2ljO+fSto1T2lM3O3Z5/I28coRUxSxCRFTFLEJEUsm/E9uz61NsO67em/atXv2b+FUYqYpIhJipikiEmK2OKM79n1qbU51zu+ZsZta4VGKWKSIiYpYpIiJiliUzO+j/F82aiac1V3ma59122MUsQkRUxSxCRFTFLEFs/jO7mD5cznzHh2j821b1/7rrV3VVdolCImKWKSIiYpYpIidt3OLbediHfyevbtAHPyJzVKEZMUMUkRkxQxSRFbvKtz384k1WtGJ088v3/3zmqeODJKEZMUMUkRkxQxSRFbXOPbdyfhydWofbupVJ5d31z76xiliEmKmKSISYqYpIhld3U+u1/lmmd33Tx5Avvaip41Pq4gKWKSIiYpYpIi9vn1ev33RftW62ac3HXk5LeffNdo3545RilikiImKWKSIiYpYoszvtG+/TNnvqtaGdw3S63cv0uqUYqYpIhJipikiEmK2Mbn+G775BnveE/pyW+fYZQiJilikiImKWKSIrY446vWlU7uw/nsvZf77imdedfJZwaNUsQkRUxSxCRFTFLEFk9n2Gffyte+3Slnvuu25xz3rWYapYhJipikiEmKmKSITc34qrW5286kG+1bKzx5YuDMJ++bgRqliEmKmKSISYqYpIgdXeM7uc/kvnXAfacBzqjOUNjHKEVMUsQkRUxSxCRFbGqvztHJ/UMq++7qPLlb5j7W+LiUpIhJipikiEmK2OKM71n3rxVW13PyzIsZTmfgAZIiJilikiImKWKLz/GdVN1pOXM/5Mk9SNfcv7eMUYqYpIhJipikiEmK2HXn8Z18Jq66h/Pkqegnn9pb+/0YpYhJipikiEmKmKSILc74RvvudazetfY5+55YnPGOz0sapYhJipikiEmKmKSIZTO+k6rZ5bN3q558HnDfjjQjoxQxSRGTFDFJEZMUsbec8Y327dMy8znVeYUz3zXzmpO7xIyMUsQkRUxSxCRFTFLEshnfyefL9u1VUtn3rN/J67FzC1eQFDFJEZMUMUkRW5zx3XY/5MnnAW878fy26zFKEZMUMUkRkxQxSRF7y/P4uJlRipikiEmKmKSISYqYpIhJipikiEmKmKSISYrYH6LDMlzEpPOFAAAAAElFTkSuQmCC" alt="YouTube 政大EMBA戈壁 的 QR Code" width="132" height="132"><div class="lt"><b>YouTube　政大EMBA戈壁</b><span>每週一支教學影片：熱身、收操、跑步入門</span><i>看頻道 →</i></div></a>
 </div>
 <div class="foot"><span>政大 EMBA 戈22 籌備會 ｜ 更新日 2026-12-08</span><span></span></div>
+</section>
+
+<section class="slide" id="news" data-g="news">
+<p class="kicker"><span class="tag2 t-org">週報</span>第 1 期　2026-12-09</p>
+<h2>戈22 週報：行程與費用公布</h2>
+<p class="lead">每週一張，把這週最重要的消息整理好。本期：九天八夜行程、各組費用、敦煌國際酒店，還有歡迎家人一起參加的觀光組。</p>
+<p class="wk-btns"><a class="btn" href="#fee">看完整行程與費用</a><a class="btn wk-line" href="https://line.me/ti/g/_D2jxDgUFq" target="_blank" rel="noopener">加入 LINE「戈22 挑戰群」</a><a class="btn wk-dl" href="img/weekly/2026-12-09.jpg" download="戈22週報_第1期_行程與費用.jpg">下載這張週報</a></p>
+<a class="wk-img" href="img/weekly/2026-12-09.jpg" target="_blank" rel="noopener"><img src="img/weekly/2026-12-09.jpg" alt="戈22 週報第 1 期：行程與費用公布。A、B 隊 190,000 元，C 隊 154,000 元，觀光組 98,000 元；敦煌國際酒店入住 4 晚；重要行程有莫高窟、又見敦煌、體驗日 28 公里、戈壁營地三晚、慶功晚宴、鳴沙山月牙泉。" width="1080" height="3430"></a>
+<p class="note">點圖看大圖；圖上的 QR Code 在手機上不好掃，直接按上面的按鈕就可以。新的一期會放在這一頁最上面。</p>
+<div class="foot"><span>政大 EMBA 戈22 ｜ 2026-12-09</span><span></span></div>
 </section>
 
 <section class="slide" id="fee" data-g="fee">
