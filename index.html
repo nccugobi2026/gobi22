@@ -599,6 +599,26 @@ table.cal:not(.big) .ct{flex:0 0 100%;padding:4px 8px 8px 47px;line-height:1.55}
 .hx-fr li span{font-weight:700;font-variant-numeric:tabular-nums;margin-right:8px}
 .hx-fr li i{font-style:normal;color:var(--sub);margin-left:8px}
 @media (max-width:820px){.hx-sz{grid-template-columns:1fr}.hx-szt thead th{font-size:13.5px}.hx-fr li i{display:block;margin:0 0 3px}}
+/* 我贏院長 */
+#hxdean{scroll-margin-top:130px}
+.hx-dean{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:center;background:var(--ink);color:#fff;border-radius:16px;padding:22px 26px}
+.hx-dimg{margin:0;background:#fff;border-radius:12px;overflow:hidden;text-align:center}
+.hx-dimg img{display:block;width:100%;height:auto}
+.hx-dimg figcaption{font-size:12.5px;color:var(--mute);padding:4px 6px 6px}
+.hx-dlead{margin:0 0 14px;font-family:"Noto Serif TC",Georgia,serif;font-size:27px;line-height:1.35}
+.hx-dlead b{color:#FFE873}
+.hx-dst{list-style:none;margin:0 0 14px;padding:0;counter-reset:d;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hx-dst li{counter-increment:d;position:relative;background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px 12px 52px}
+.hx-dst li:before{content:counter(d);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--org);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.hx-dst li.win{background:var(--red)}
+.hx-dst li.win:before{content:"★";background:#FFE873;color:var(--ink)}
+.hx-dst b{display:block;font-size:17.5px;line-height:1.4}
+.hx-dst span{display:block;font-size:14.5px;color:#E6DCCB;margin-top:2px}
+.hx-dq{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;margin:0;font-size:15.5px}
+.hx-dq dt{color:#FFE873;font-weight:700}
+.hx-dq dd{margin:0}
+@media (max-width:1000px){.hx-dst{grid-template-columns:1fr}}
+@media (max-width:700px){.hx-dean{grid-template-columns:1fr;padding:16px}.hx-dimg{max-width:280px;margin:0 auto}.hx-dlead{font-size:22px}.hx-dq{grid-template-columns:1fr;gap:0}.hx-dq dd{margin-bottom:6px}}
 .hx-maps{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-weight:700}
 /* 當天流程 */
 .hx-day{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative}
@@ -719,6 +739,13 @@ table.cal:not(.big) .ct{flex:0 0 100%;padding:4px 8px 8px 47px;line-height:1.55}
 </section>
 
 <section class="slide" id="news" data-g="news">
+<p class="kicker"><span class="tag2 t-org">週報</span>第 2 期　2026-12-15</p>
+<h2>戈22 週報：我跑贏院長</h2>
+<p class="lead">本期：1 月月跑量贏過黃院長，再參加海選，就能拿一件背後印挑戰標語的衣服（五款）。任何人都可以比，先把 NCCU GobiTrack 裝起來；這期也教你在 App 的「挑戰」頁找到院長，他目前排第 3。海選的時間和地點下個月公告。</p>
+<p class="wk-btns"><a class="btn" href="https://apps.apple.com/tw/app/nccu-gobitrack/id6828919860" target="_blank" rel="noopener">下載 NCCU GobiTrack（iPhone）</a><a class="btn wk-line" href="https://line.me/ti/g/_D2jxDgUFq" target="_blank" rel="noopener">加入 LINE「戈22 挑戰群」</a><a class="btn wk-dl" href="img/weekly/2026-12-15.jpg" download="戈22週報_第2期_我跑贏院長.jpg">下載這張週報</a></p>
+<a class="wk-img" href="img/weekly/2026-12-15.jpg" target="_blank" rel="noopener"><img src="img/weekly/2026-12-15.jpg" alt="戈22 週報第 2 期：我跑贏院長。1 月月跑量贏過黃院長並參加海選，可以拿一件背後印挑戰標語的衣服，標語有五款；任何人都可以比。請先安裝 NCCU GobiTrack。附 NCCU GobiTrack「挑戰」頁 12 月 15 日的畫面：打開 App 點「挑戰」、選「全隊」就看到排名，名單上的黃家齊就是院長，目前第 3 名、62.5 公里。海選時間和地點下個月公告。" width="1080" height="2572"></a>
+<p class="note">點圖看大圖；圖上的 QR Code 在手機上不好掃，直接按上面的按鈕就可以。</p>
+<hr style="border:0;border-top:2px solid var(--line);margin:34px 0 26px">
 <p class="kicker"><span class="tag2 t-org">週報</span>第 1 期　2026-12-09</p>
 <h2>戈22 週報：行程與費用公布</h2>
 <p class="lead">每週一張，把這週最重要的消息整理好。本期：九天八夜行程、各組費用、敦煌國際酒店，還有歡迎家人一起參加的觀光組。</p>
@@ -856,6 +883,24 @@ table.cal:not(.big) .ct{flex:0 0 100%;padding:4px 8px 8px 47px;line-height:1.55}
  <div class="hx-gc c"><b>4K</b><h4>親子組</h4><span class="hx-pot">潛力 C</span><p>來回 1 趟，可以帶家人一起</p></div>
 </div>
 <p class="note">海選不補辦。之後才加入的學長姊填報名表，依能力分組。</p>
+
+<h3 class="vh" id="hxdean">加碼挑戰：我跑贏院長<small>1 月跑量贏過黃院長，再來跑海選</small></h3>
+<div class="hx-dean">
+ <figure class="hx-dimg"><img src="img/tryout/beat_dean_back.jpg" alt="穿著背後印「我跑贏院長」海選衣的跑者在河濱跑步，回頭得意地笑，示意圖" width="718" height="1000" loading="lazy"><figcaption>示意圖（AI 產生），實際以成品為準</figcaption></figure>
+ <div class="hx-dtx">
+  <p class="hx-dlead">1 月跑得比院長多，海選那天穿走一件<b>「我跑贏院長」</b>。</p>
+  <ol class="hx-dst">
+   <li><b>1 月月跑量超過黃院長</b><span>算 2027 年 1 月 1 日到 1 月 31 日的累計公里數</span></li>
+   <li><b>2/20 來參加海選</b><span>12K、8K、4K 任一組都算</span></li>
+   <li class="win"><b>拿一件背後印挑戰標語的衣服</b><span>兩個條件都達成才有</span></li>
+  </ol>
+  <dl class="hx-dq">
+   <dt>跑量怎麼算</dt><dd>以 NCCU GobiTrack App 的紀錄為準<span class="tbd">待確認</span></dd>
+   <dt>院長跑多少</dt><dd>打開 App 點「挑戰」、選「全隊」，名單上的黃家齊就是院長</dd>
+   <dt>衣服怎麼領</dt><dd>海選當天現場領<span class="tbd">待確認</span></dd>
+  </dl>
+ </div>
+</div>
 
 <h3 class="vh">路線<small>木柵動物園捷運站 ⇄ 政大河堤籃球場，沿景美溪河濱</small></h3>
 <div class="hx-route">
