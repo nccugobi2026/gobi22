@@ -1,0 +1,185 @@
+"""把共同編輯表（Google 試算表「戈22_海選支援項目與負責人」）的內容寫進公告頁 #hxwork，分「前期準備」與「當天配置」兩段。
+用法：python -X utf8 src/sync_hxwork.py
+資料先手動抄進下面 PREP / ONSITE（從 Drive 讀表的結果），之後「同步」就只改這兩個表再跑一次。
+規則：已認領 → 綠；有名字但不是已認領 → 藍（祕書長暫排）；沒名字 → 紅虛線「待認領」。備註不放電話、金額、成本。
+"""
+import pathlib, re, html
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+IDX = ROOT / "index.html"
+DATE = "2026-12-22"
+
+# ---------- 前期準備（試算表 12/21 晚） ----------
+# (項次, 分區, 準備項目, 要做什麼, 戈21 做法, 工作人員, 狀態, 完成期限, 備註)
+PREP = [
+    (18, "報名與海選衣服", "報名表單及收錢", "報名平台、收費，欄位：尺寸、班別、緊急聯絡人", "", "Jessie", "已認領", "", "戈22 新增"),
+    (9, "報名與海選衣服", "海選衣服、褲子、袖套及帽子", "下單製作，海選當天發", "育惠、安安（200 件）", "Vinka", "已認領", "2027-01-31", "確認品項與數量"),
+    (1, "醫療與安全", "AED 工作人員", "借 AED，找有急救證照的人 2 位", "施齡依（4 位）", "Michelle", "已認領", "", "兩位工作人員由 Michelle 安排"),
+    (14, "醫療與安全", "醫藥箱", "折返點與終點各一箱", "Molin", "Michelle", "祕書長暫排", "", "購買或借用"),
+    (5, "醫療與安全", "買保險", "活動當天的意外險", "玉玲；Melody、Ivy", "Jessie", "已認領", "", "富邦產險投保中"),
+    (17, "起跑與賽道", "場地", "動物園還是河濱；河濱要申請與場勘", "", "星星、Grace", "祕書長暫排", "", "星星與教練定路線，Grace 確認是否要申請場地；David 12/19 已拍路徑"),
+    (2, "起跑與賽道", "鳴槍的道具", "起跑發令用具", "安安；韋志、Jerry", "Amy", "已認領", "", ""),
+    (11, "起跑與賽道", "折返點（橡皮圈）", "折返信物", "眾點；小布、三爪", "Amy", "已認領", "", ""),
+    (12, "起跑與賽道", "折返點工作人員", "折返點發信物、計時", "眾點；小布、三爪", "星星", "待認領", "", "確認是否需要折返點發信物"),
+    (15, "起跑與賽道", "配速氣球", "配速員與氣球，分 5 分速、6 分速、7 分速三組", "BC 隊，12 位配速", "", "待認領", "", "買氣球"),
+    (10, "起跑與賽道", "計時廠商", "選晶片計時廠商、簽約，沿用或比價", "惠卿；眾點資訊", "星星", "祕書長暫排", "2027-01-31", "廠商名稱、進行簽約"),
+    (24, "起跑與賽道", "帳篷兩頂及桌子", "起終點帳篷兩頂（3M×3M）及桌子", "眾點資訊", "星星", "祕書長暫排", "", "確認何時要提供名單"),
+    (25, "起跑與賽道", "號碼布加晶片", "報名名單給計時廠商做號碼布與晶片", "眾點資訊", "星星", "祕書長暫排", "", "確認何時要提供名單"),
+    (7, "報到、補給與早餐", "補給品", "水、運動飲料、水果，列清單附圖", "湯馬", "豆爸、豆媽", "已認領", "", "香蕉、運動飲料、礦泉水、小番茄、水杯"),
+    (8, "報到、補給與早餐", "早餐", "海選後的早餐", "Fotin", "Amy", "已認領", "", "飯糰、豆漿，用訂的"),
+    (3, "攝影與宣傳", "攝影", "起跑、折返、終點的攝影 1 人", "韋志；玉玲", "牛浩軒", "已認領", "", "學長已介紹專業攝影"),
+    (4, "攝影與宣傳", "發新聞稿", "校友會與 EMBA 辦公室發稿", "Yvonne", "Jill", "祕書長暫排", "", "賽後發稿"),
+    (21, "教練與成績", "教練當天分工", "熱身、帶跑、收操", "", "星星", "祕書長暫排", "", "確認教練分工"),
+    (20, "教練與成績", "成績與分隊公告", "當天公布成績，之後公布分隊", "", "星星", "已認領", "", "星星學長公布"),
+]
+
+# ---------- 當天配置（試算表 12/21 晚） ----------
+# (項次, 準備項目, 現場任務, 時段, 地點, 工作人員, 狀態, 還缺幾位, 備註)
+ONSITE = [
+    (18, "報名表單及收錢", "現場補收費", "05:30 報到", "報到桌", "Jessie", "待認領", "", ""),
+    (9, "海選衣服", "發衣服（同第 16 項）", "05:30 報到", "報到桌", "Sam", "待認領", "", "Vinka 當天不在"),
+    (25, "號碼布加晶片", "發號碼布（同第 16 項）", "05:30 報到", "報到桌", "Sam", "待認領", "", ""),
+    (16, "報到、發衣服人員", "報到桌", "05:30 報到", "報到桌", "Grace", "待認領", "", ""),
+    (16, "報到、發衣服人員", "發衣服與號碼布", "05:30 報到", "報到桌", "Sam", "待認領", "", ""),
+    (16, "報到、發衣服人員", "收費", "05:30 報到", "報到桌", "Jessie", "待認領", "", ""),
+    (17, "場地", "場地總管", "全程", "起點", "星星", "待認領", "", ""),
+    (2, "鳴槍的道具", "交給致詞的長官鳴槍", "06:15 起跑", "起點", "星星", "待認領", "", ""),
+    (10, "計時廠商", "計時與眾點資訊對口", "全程", "起點", "星星", "待認領", "", ""),
+    (24, "帳篷兩頂", "搭與收帳篷", "05:30 報到", "起點", "", "待認領", "", ""),
+    (21, "教練當天分工", "熱身、收操", "06:00 熱身", "起點", "", "待認領", "", ""),
+    (13, "騎腳踏車", "前導與機動腳踏車", "06:15 起跑", "賽道", "", "待認領", "3", "學長姊"),
+    (15, "配速氣球", "帶一組配速（5、6、7 分速各一組）", "06:15 起跑", "賽道", "Grace", "待認領", "", "B 組由 Grace 帶，Vinka 當天不在"),
+    (15, "配速氣球", "帶一組配速（5、6、7 分速各一組）", "06:15 起跑", "賽道", "Sandy", "待認領", "", ""),
+    (15, "配速氣球", "帶一組配速（5、6、7 分速各一組）", "06:15 起跑", "賽道", "David", "待認領", "", ""),
+    (15, "配速氣球", "配速員", "06:15 起跑", "賽道", "Jessie", "待認領", "", ""),
+    (15, "配速氣球", "其他配速員", "06:15 起跑", "賽道", "", "待認領", "", ""),
+    (3, "攝影", "起跑、折返、終點攝影", "全程", "賽道", "牛浩軒", "已認領", "", ""),
+    (14, "醫藥箱", "折返點箱", "折返點", "折返點", "", "待認領", "", "交第 12 項折返點人員"),
+    (11, "折返點（橡皮圈）", "發折返信物", "折返點", "折返點", "", "待認領", "", "由第 12 項折返點人員做"),
+    (12, "折返點工作人員", "折返點發信物、計時", "折返點", "折返點", "", "待認領", "2", "學長姊"),
+    (6, "補給人員", "補給站", "全程", "補給站", "Melody", "待認領", "", ""),
+    (6, "補給人員", "補給站", "全程", "補給站", "", "待認領", "2", "學長姊"),
+    (7, "補給品", "補給品到場、擺站", "05:30 報到", "補給站", "豆爸、豆媽", "待認領", "", ""),
+    (1, "AED 工作人員", "急救證照人員", "全程", "終點", "", "待認領", "2", ""),
+    (14, "醫藥箱", "終點箱", "全程", "終點", "Sandy", "待認領", "", ""),
+    (8, "早餐", "海選後的早餐", "08:00 終點", "終點", "豆爸、豆媽", "待認領", "", ""),
+    (20, "成績與分隊公告", "成績", "08:00 終點", "終點", "星星", "待認領", "", ""),
+    (20, "成績與分隊公告", "公告", "08:30 說明", "終點", "", "待認領", "", ""),
+]
+
+ICON = {
+    "報名與海選衣服": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/>',
+    "醫療與安全": '<path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/><path d="M8 12h2l1-2 2 4 1-2h2"/>',
+    "起跑與賽道": '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
+    "報到、補給與早餐": '<path d="M8 3h8l-1 6a3 3 0 0 1-6 0z"/><path d="M12 12v6M8 21h8"/>',
+    "攝影與宣傳": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l2-3h4l2 3"/><circle cx="12" cy="13.5" r="3.5"/>',
+    "教練與成績": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+    "報到桌": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/>',
+    "起點": '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
+    "賽道": '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M10 9l-2-3h3"/>',
+    "折返點": '<path d="M7 20V9a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v3"/><path d="M14 9l3 3 3-3"/>',
+    "補給站": '<path d="M9 3h6v3l1 2v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l1-2z"/><path d="M8 13h8"/>',
+    "終點": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+}
+OWNER = {"報名與海選衣服": "財務組、裝備組負責", "醫療與安全": "醫療組 王慕梅（Michelle）負責", "起跑與賽道": "訓練長 星星負責",
+         "報到、補給與早餐": "行政 Grace、活動 豆爸豆媽負責", "攝影與宣傳": "活動組負責", "教練與成績": "訓練長 星星、祕書長負責"}
+SITE_SUB = {"報到桌": "05:30 報到開始", "起點": "06:00 熱身、06:15 起跑", "賽道": "起跑後到終點", "折返點": "6 公里處", "補給站": "賽道中段", "終點": "08:00 起"}
+
+
+def esc(t):
+    return html.escape(str(t), quote=False)
+
+
+def chip(name, status, need=""):
+    name = name.strip()
+    if name and status == "已認領":
+        return f'<span class="hw-ok">{esc(name)}</span>'
+    if name:
+        return f'<span class="hw-tbc">{esc(name)}</span>'
+    n = f"{need} 位" if need else ""
+    return f'<span>{("待認領 " + n).strip()}</span>'
+
+
+def group_html(title, sub, rows_html, head, icon):
+    return (f'<div class="hw-grp">\n <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24">{icon}</svg></span>'
+            f'<b>{esc(title)}</b><em><i>{len(rows_html)} 項</i>{esc(sub)}</em></div>\n'
+            f' <table><thead><tr>{head}</tr></thead><tbody>\n' + "\n".join(rows_html) + '\n </tbody></table>\n</div>')
+
+
+def build_prep():
+    order = ["報名與海選衣服", "醫療與安全", "起跑與賽道", "報到、補給與早餐", "攝影與宣傳", "教練與成績"]
+    head = "<th></th><th>準備項目</th><th>要做什麼</th><th>戈21 做法（參考）</th><th>負責的人</th><th>期限與備註</th>"
+    out = []
+    for g in order:
+        rows = []
+        for n, grp, item, what, g21, who, st, due, note in PREP:
+            if grp != g:
+                continue
+            tag = ' <span class="hw-new">戈22 新增</span>' if note == "戈22 新增" else ""
+            note2 = "" if note == "戈22 新增" else note
+            extra = "<br>".join(x for x in [("期限 " + due) if due else "", note2] if x)
+            rows.append(f' <tr><td class="hw-n">{n}</td><td class="hw-it">{esc(item)}{tag}</td><td class="hw-pre">{esc(what)}</td>'
+                        f'<td class="hw-o21">{esc(g21)}</td><td class="hw-o22">{chip(who, st)}</td><td class="hw-nt">{esc(extra).replace("&lt;br&gt;", "<br>")}</td></tr>')
+        out.append(group_html(g, OWNER[g], rows, head, ICON[g]))
+    return "\n\n".join(out)
+
+
+def build_onsite():
+    order = ["報到桌", "起點", "賽道", "折返點", "補給站", "終點"]
+    head = "<th></th><th>項目</th><th>現場任務</th><th>時段</th><th>負責的人</th><th>備註</th>"
+    out = []
+    for g in order:
+        rows = []
+        for n, item, task, tm, site, who, st, need, note in ONSITE:
+            if site != g:
+                continue
+            rows.append(f' <tr><td class="hw-n">{n}</td><td class="hw-it">{esc(item)}</td><td class="hw-pre">{esc(task)}</td>'
+                        f'<td class="hw-tm">{esc(tm)}</td><td class="hw-o23">{chip(who, st, need)}</td><td class="hw-nt">{esc(note)}</td></tr>')
+        out.append(group_html(g, SITE_SUB[g], rows, head, ICON[g]))
+    return "\n\n".join(out)
+
+
+need_total = sum(int(r[7]) for r in ONSITE if r[7])
+open_slots = sum(1 for r in ONSITE if not r[5].strip())
+
+NEW = f'''<h3 class="vh" id="hxwork">海選的工作分配<small>依共同編輯表，分前期準備與當天配置</small></h3>
+<div class="hw-sum">
+ <div><b>{len(PREP)}</b><span>項前期準備</span></div>
+ <div><b>{len(ONSITE)}</b><span>個當天位子</span></div>
+ <div class="hw-need"><b>{open_slots}</b><span>個位子還沒有人</span></div>
+</div>
+
+<h3 class="mh hw-h">一、前期準備<small class="hw-hs">賽前把東西備好的人，照分區</small></h3>
+
+{build_prep()}
+
+<h3 class="mh hw-h">二、當天配置<small class="hw-hs">海選當天的現場位子，照地點</small></h3>
+
+{build_onsite()}
+
+<p class="hw-src">兩段都照學長姊共同編輯的試算表整理，項次沿用戈21 海選「前置工作與人員安排」的編號（17、18、20、21 是戈22 新增，24、25 是從第 10 項拆出來的帳篷與號碼布）。綠色是本人已認領，藍色是祕書長先排的人選、還沒跟本人確認，紅色虛線是還沒有人。當天還缺的人手：急救證照 2 位、折返點 2 位、前導腳踏車 3 位、補給站 2 位、配速員與搭收帳篷，請學長姊在試算表或 LINE 群認領。更新日 {DATE}</p>'''
+
+s = IDX.read_text(encoding="utf-8")
+m = re.search(r'<h3 class="vh" id="hxwork">.*?<p class="hw-src">.*?</p>', s, re.S)
+assert m, "hxwork block not found"
+s = s[:m.start()] + NEW + s[m.end():]
+
+# CSS：新欄位與小標
+if ".hw-hs{" not in s:
+    s = s.replace(".hw-src{margin-top:18px;color:var(--mute);font-size:14px}",
+                  ".hw-src{margin-top:18px;color:var(--mute);font-size:14px}\n"
+                  ".hw-h small.hw-hs{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:2px}\n"
+                  ".hw-grp td.hw-tm{width:11%;white-space:nowrap;color:var(--sub)}\n"
+                  ".hw-grp td.hw-nt{width:20%;color:var(--sub);font-size:14.5px}")
+    s = s.replace(' .hw-grp td.hw-o23:before{content:"現場 ";color:var(--mute);font-size:14px}\n}',
+                  ' .hw-grp td.hw-o23:before{content:"現場 ";color:var(--mute);font-size:14px}\n'
+                  ' .hw-grp td.hw-tm:before{content:"時段：";color:var(--mute)}\n'
+                  ' .hw-grp td.hw-nt:empty{display:none}\n'
+                  ' .hw-grp td.hw-nt{margin-top:4px}\n}')
+    s = s.replace(' .hw-grp td.hw-o22:before{content:"準備 ";color:var(--mute);font-size:14px}',
+                  ' .hw-grp td.hw-o22:before{content:"負責 ";color:var(--mute);font-size:14px}')
+
+# 海選頁尾日期
+s = re.sub(r'(<section class="slide" id="hx" data-g="hx">.*?<div class="foot"><span>政大 EMBA 戈22 ｜ )\d{4}-\d{2}-\d{2}', lambda mm: mm.group(1) + DATE, s, count=1, flags=re.S)
+IDX.write_text(s, encoding="utf-8")
+print("ok", len(PREP), "prep", len(ONSITE), "onsite", "open", open_slots, "need", need_total)

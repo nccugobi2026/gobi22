@@ -566,6 +566,9 @@ table.cal:not(.big) .ct{flex:0 0 100%;padding:4px 8px 8px 47px;line-height:1.55}
 .hw-grp td.hw-o22 span.hw-tbc,.hw-grp td.hw-o23 span.hw-tbc{border:2px solid #2F5FA8;color:#fff;background:#2F5FA8}
 .hw-new{display:inline-block;background:var(--green);color:#fff;border-radius:4px;padding:0 6px;font-size:12.5px;font-weight:700;margin-left:6px;vertical-align:2px}
 .hw-src{margin-top:18px;color:var(--mute);font-size:14px}
+.hw-h small.hw-hs{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:2px}
+.hw-grp td.hw-tm{width:11%;white-space:nowrap;color:var(--sub)}
+.hw-grp td.hw-nt{width:20%;color:var(--sub);font-size:14.5px}
 @media (max-width:760px){
  .hw-sum{gap:8px}.hw-sum div{padding:10px 12px}.hw-sum b{font-size:30px}
  .hw-grp thead{display:none}
@@ -579,8 +582,11 @@ table.cal:not(.big) .ct{flex:0 0 100%;padding:4px 8px 8px 47px;line-height:1.55}
  .hw-grp td.hw-o21:before{content:"戈21：";color:var(--mute)}
  .hw-grp td.hw-o21:empty{display:none}
  .hw-grp td.hw-o22,.hw-grp td.hw-o23{margin-top:6px}
- .hw-grp td.hw-o22:before{content:"準備 ";color:var(--mute);font-size:14px}
+ .hw-grp td.hw-o22:before{content:"負責 ";color:var(--mute);font-size:14px}
  .hw-grp td.hw-o23:before{content:"現場 ";color:var(--mute);font-size:14px}
+ .hw-grp td.hw-tm:before{content:"時段：";color:var(--mute)}
+ .hw-grp td.hw-nt:empty{display:none}
+ .hw-grp td.hw-nt{margin-top:4px}
 }
 @media print{.hw-grp{break-inside:avoid}}
 .hx-szh{font-size:20px;margin:22px 0 10px}
@@ -967,76 +973,140 @@ table.cal:not(.big) .ct{flex:0 0 100%;padding:4px 8px 8px 47px;line-height:1.55}
  <div class="hx-box"><h4>請帶</h4><ul><li>跑鞋、排汗衣褲，天冷加一件薄外套，跑完換的乾衣服</li><li>自己的水壺或軟水杯</li><li>健保卡與少量現金</li><li>搭捷運到動物園站走過去最方便；開車請提早到，停車位有限</li></ul></div>
  <div class="hx-box r"><h4>安全</h4><ul><li>豪大雨、打雷等會影響安全的天氣，籌備會可以改時間或調整活動，會在 LINE 群通知</li><li>曾有不明原因的胸痛、胸悶、呼吸困難，或家族有心臟病、糖尿病史的人，請先給醫師評估，不要勉強</li><li>身體不對就停下來，告訴最近的工作人員</li><li>保險內容隨報名辦法公告；需要更多保障請自己加保</li></ul></div>
 </div>
-<h3 class="vh" id="hxwork">海選的工作分配<small>當天需要學長姊與工作人員支援的項目</small></h3>
+<h3 class="vh" id="hxwork">海選的工作分配<small>依共同編輯表，分前期準備與當天配置</small></h3>
 <div class="hw-sum">
- <div><b>20</b><span>項準備工作</span></div>
- <div><b>6</b><span>大類</span></div>
- <div class="hw-need"><b>5</b><span>項還缺人手</span></div>
+ <div><b>19</b><span>項前期準備</span></div>
+ <div><b>29</b><span>個當天位子</span></div>
+ <div class="hw-need"><b>10</b><span>個位子還沒有人</span></div>
 </div>
 
-<h3 class="mh hw-h">支援項目與負責人</h3>
+<h3 class="mh hw-h">一、前期準備<small class="hw-hs">賽前把東西備好的人，照分區</small></h3>
 
 <div class="hw-grp">
  <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><b>報名與海選衣服</b><em><i>2 項</i>財務組、裝備組負責</em></div>
- <table><thead><tr><th></th><th>準備項目</th><th>前置作業</th><th>戈21 做法（參考）</th><th>準備的人（賽前）</th><th>現場的人（當天）</th></tr></thead><tbody>
- <tr><td class="hw-n">18</td><td class="hw-it">報名表單及收錢<span class="hw-new">戈22 新增</span></td><td class="hw-pre">報名平台、收費，欄位：尺寸、班別、緊急聯絡人</td><td class="hw-o21"></td><td class="hw-o22"><span class="hw-ok">Jessie、David</span></td><td class="hw-o23"><span class="hw-ok">Jessie</span> 現場補收費</td></tr>
- <tr><td class="hw-n">9</td><td class="hw-it">海選衣服</td><td class="hw-pre">下單製作，海選當天發</td><td class="hw-o21">育惠、安安（200 件）</td><td class="hw-o22"><span class="hw-ok">Vinka</span> 下單、點貨</td><td class="hw-o23"><span class="hw-tbc">Sam</span> 見 16 發衣服，Vinka 當天不在</td></tr>
+ <table><thead><tr><th></th><th>準備項目</th><th>要做什麼</th><th>戈21 做法（參考）</th><th>負責的人</th><th>期限與備註</th></tr></thead><tbody>
+ <tr><td class="hw-n">18</td><td class="hw-it">報名表單及收錢 <span class="hw-new">戈22 新增</span></td><td class="hw-pre">報名平台、收費，欄位：尺寸、班別、緊急聯絡人</td><td class="hw-o21"></td><td class="hw-o22"><span class="hw-ok">Jessie</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">9</td><td class="hw-it">海選衣服、褲子、袖套及帽子</td><td class="hw-pre">下單製作，海選當天發</td><td class="hw-o21">育惠、安安（200 件）</td><td class="hw-o22"><span class="hw-ok">Vinka</span></td><td class="hw-nt">期限 2027-01-31<br>確認品項與數量</td></tr>
  </tbody></table>
 </div>
 
 <div class="hw-grp">
  <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/><path d="M8 12h2l1-2 2 4 1-2h2"/></svg></span><b>醫療與安全</b><em><i>3 項</i>醫療組 王慕梅（Michelle）負責</em></div>
- <table><thead><tr><th></th><th>準備項目</th><th>前置作業</th><th>戈21 做法（參考）</th><th>準備的人（賽前）</th><th>現場的人（當天）</th></tr></thead><tbody>
- <tr><td class="hw-n">1</td><td class="hw-it">AED 工作人員</td><td class="hw-pre">借 AED，找有急救證照的人 2 位</td><td class="hw-o21">施齡依（4 位）</td><td class="hw-o22"><span class="hw-tbc">Michelle</span> 借 AED</td><td class="hw-o23"><span>急救證照 2 位待認領</span></td></tr>
- <tr><td class="hw-n">14</td><td class="hw-it">醫藥箱</td><td class="hw-pre">折返點與終點各一箱</td><td class="hw-o21">Molin</td><td class="hw-o22"><span class="hw-tbc">Amy</span></td><td class="hw-o23"><span class="hw-tbc">Sandy</span> 終點箱，折返點箱交折返點人員</td></tr>
- <tr><td class="hw-n">5</td><td class="hw-it">買保險</td><td class="hw-pre">活動當天的意外險</td><td class="hw-o21">玉玲；Melody、Ivy</td><td class="hw-o22"><span class="hw-ok">Jessie</span></td><td class="hw-o23">—</td></tr>
+ <table><thead><tr><th></th><th>準備項目</th><th>要做什麼</th><th>戈21 做法（參考）</th><th>負責的人</th><th>期限與備註</th></tr></thead><tbody>
+ <tr><td class="hw-n">1</td><td class="hw-it">AED 工作人員</td><td class="hw-pre">借 AED，找有急救證照的人 2 位</td><td class="hw-o21">施齡依（4 位）</td><td class="hw-o22"><span class="hw-ok">Michelle</span></td><td class="hw-nt">兩位工作人員由 Michelle 安排</td></tr>
+ <tr><td class="hw-n">14</td><td class="hw-it">醫藥箱</td><td class="hw-pre">折返點與終點各一箱</td><td class="hw-o21">Molin</td><td class="hw-o22"><span class="hw-tbc">Michelle</span></td><td class="hw-nt">購買或借用</td></tr>
+ <tr><td class="hw-n">5</td><td class="hw-it">買保險</td><td class="hw-pre">活動當天的意外險</td><td class="hw-o21">玉玲；Melody、Ivy</td><td class="hw-o22"><span class="hw-ok">Jessie</span></td><td class="hw-nt">富邦產險投保中</td></tr>
  </tbody></table>
 </div>
 
 <div class="hw-grp">
- <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg></span><b>起跑與賽道</b><em><i>9 項</i>訓練長 星星負責</em></div>
- <table><thead><tr><th></th><th>準備項目</th><th>前置作業</th><th>戈21 做法（參考）</th><th>準備的人（賽前）</th><th>現場的人（當天）</th></tr></thead><tbody>
- <tr><td class="hw-n">17</td><td class="hw-it">場地<span class="hw-new">戈22 新增</span></td><td class="hw-pre">動物園還是河濱；河濱要申請與場勘</td><td class="hw-o21"></td><td class="hw-o22"><span class="hw-tbc">星星、Grace</span> 星星與教練定路線，Grace 申請場地</td><td class="hw-o23"><span class="hw-tbc">星星</span></td></tr>
- <tr><td class="hw-n">2</td><td class="hw-it">鳴槍的道具</td><td class="hw-pre">起跑發令用具</td><td class="hw-o21">安安；韋志、Jerry</td><td class="hw-o22"><span class="hw-tbc">Amy</span></td><td class="hw-o23"><span class="hw-tbc">星星</span> 交給致詞的長官鳴槍</td></tr>
- <tr><td class="hw-n">11</td><td class="hw-it">折返點（橡皮圈）</td><td class="hw-pre">折返信物與計時點</td><td class="hw-o21">眾點；小布、三爪</td><td class="hw-o22"><span class="hw-tbc">Amy</span></td><td class="hw-o23">折返點人員（見 12）</td></tr>
- <tr><td class="hw-n">12</td><td class="hw-it">折返點工作人員</td><td class="hw-pre">折返點發信物、計時</td><td class="hw-o21">眾點；小布、三爪</td><td class="hw-o22"><span class="hw-tbc">星星</span> 點名</td><td class="hw-o23"><span>學長姊 2 位待認領</span></td></tr>
- <tr><td class="hw-n">13</td><td class="hw-it">騎腳踏車</td><td class="hw-pre">機動與前導腳踏車</td><td class="hw-o21">三爪；ERIC、Molin、Jerry</td><td class="hw-o22"><span class="hw-tbc">星星</span> 點名</td><td class="hw-o23"><span>學長姊 3 位待認領</span></td></tr>
- <tr><td class="hw-n">15</td><td class="hw-it">配速氣球</td><td class="hw-pre">配速員與氣球，分 5 分速、6 分速、7 分速三組</td><td class="hw-o21">BC 隊，12 位配速</td><td class="hw-o22">買氣球 <span>待認領</span></td><td class="hw-o23"><span class="hw-tbc">Grace、Sandy、David</span> 各帶一組 <span class="hw-ok">Jessie</span> 配速員 <span>其他配速員待認領</span></td></tr>
- <tr><td class="hw-n">10</td><td class="hw-it">計時廠商</td><td class="hw-pre">選晶片計時廠商、簽約，沿用或比價</td><td class="hw-o21">惠卿；眾點資訊</td><td class="hw-o22"><span class="hw-tbc">星星</span> 眾點資訊窗口</td><td class="hw-o23"><span class="hw-tbc">星星</span>、眾點資訊</td></tr>
- <tr><td class="hw-n">24</td><td class="hw-it">帳篷兩頂<span class="hw-new">從 10 拆出</span></td><td class="hw-pre">起終點帳篷兩頂（3M×3M），計時廠商帶來或自備</td><td class="hw-o21">眾點資訊</td><td class="hw-o22"><span class="hw-tbc">星星</span> 問眾點含不含</td><td class="hw-o23"><span>搭與收 待認領</span></td></tr>
- <tr><td class="hw-n">25</td><td class="hw-it">號碼布加晶片<span class="hw-new">從 10 拆出</span></td><td class="hw-pre">報名名單給計時廠商做號碼布與晶片</td><td class="hw-o21">眾點資訊</td><td class="hw-o22"><span class="hw-tbc">星星</span> 名單交眾點</td><td class="hw-o23"><span class="hw-tbc">Sam</span> 見 16 發號碼布</td></tr>
+ <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg></span><b>起跑與賽道</b><em><i>8 項</i>訓練長 星星負責</em></div>
+ <table><thead><tr><th></th><th>準備項目</th><th>要做什麼</th><th>戈21 做法（參考）</th><th>負責的人</th><th>期限與備註</th></tr></thead><tbody>
+ <tr><td class="hw-n">17</td><td class="hw-it">場地</td><td class="hw-pre">動物園還是河濱；河濱要申請與場勘</td><td class="hw-o21"></td><td class="hw-o22"><span class="hw-tbc">星星、Grace</span></td><td class="hw-nt">星星與教練定路線，Grace 確認是否要申請場地；David 12/19 已拍路徑</td></tr>
+ <tr><td class="hw-n">2</td><td class="hw-it">鳴槍的道具</td><td class="hw-pre">起跑發令用具</td><td class="hw-o21">安安；韋志、Jerry</td><td class="hw-o22"><span class="hw-ok">Amy</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">11</td><td class="hw-it">折返點（橡皮圈）</td><td class="hw-pre">折返信物</td><td class="hw-o21">眾點；小布、三爪</td><td class="hw-o22"><span class="hw-ok">Amy</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">12</td><td class="hw-it">折返點工作人員</td><td class="hw-pre">折返點發信物、計時</td><td class="hw-o21">眾點；小布、三爪</td><td class="hw-o22"><span class="hw-tbc">星星</span></td><td class="hw-nt">確認是否需要折返點發信物</td></tr>
+ <tr><td class="hw-n">15</td><td class="hw-it">配速氣球</td><td class="hw-pre">配速員與氣球，分 5 分速、6 分速、7 分速三組</td><td class="hw-o21">BC 隊，12 位配速</td><td class="hw-o22"><span>待認領</span></td><td class="hw-nt">買氣球</td></tr>
+ <tr><td class="hw-n">10</td><td class="hw-it">計時廠商</td><td class="hw-pre">選晶片計時廠商、簽約，沿用或比價</td><td class="hw-o21">惠卿；眾點資訊</td><td class="hw-o22"><span class="hw-tbc">星星</span></td><td class="hw-nt">期限 2027-01-31<br>廠商名稱、進行簽約</td></tr>
+ <tr><td class="hw-n">24</td><td class="hw-it">帳篷兩頂及桌子</td><td class="hw-pre">起終點帳篷兩頂（3M×3M）及桌子</td><td class="hw-o21">眾點資訊</td><td class="hw-o22"><span class="hw-tbc">星星</span></td><td class="hw-nt">確認何時要提供名單</td></tr>
+ <tr><td class="hw-n">25</td><td class="hw-it">號碼布加晶片</td><td class="hw-pre">報名名單給計時廠商做號碼布與晶片</td><td class="hw-o21">眾點資訊</td><td class="hw-o22"><span class="hw-tbc">星星</span></td><td class="hw-nt">確認何時要提供名單</td></tr>
  </tbody></table>
 </div>
 
 <div class="hw-grp">
- <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 6a3 3 0 0 1-6 0z"/><path d="M12 12v6M8 21h8"/></svg></span><b>報到、補給與早餐</b><em><i>4 項</i>行政 Grace、活動 豆爸豆媽負責</em></div>
- <table><thead><tr><th></th><th>準備項目</th><th>前置作業</th><th>戈21 做法（參考）</th><th>準備的人（賽前）</th><th>現場的人（當天）</th></tr></thead><tbody>
- <tr><td class="hw-n">16</td><td class="hw-it">報到、發衣服人員</td><td class="hw-pre">報到桌、發訓練衣與號碼布</td><td class="hw-o21">玉玲、映柔、惠卿</td><td class="hw-o22"><span class="hw-tbc">Grace</span> 名單與報到表</td><td class="hw-o23"><span class="hw-tbc">Grace</span> 報到桌 <span class="hw-tbc">Sam</span> 發衣服 <span class="hw-tbc">Jessie</span> 收費</td></tr>
- <tr><td class="hw-n">6</td><td class="hw-it">補給人員</td><td class="hw-pre">起終點補給站人員</td><td class="hw-o21">Melody；育惠、安安</td><td class="hw-o22"><span class="hw-tbc">Melody</span></td><td class="hw-o23"><span class="hw-tbc">Melody</span> <span>學長姊 2 位待認領</span></td></tr>
- <tr><td class="hw-n">7</td><td class="hw-it">補給品</td><td class="hw-pre">水、運動飲料、水果，列清單附圖</td><td class="hw-o21">湯馬</td><td class="hw-o22"><span class="hw-tbc">豆爸、豆媽</span></td><td class="hw-o23"><span class="hw-tbc">豆爸、豆媽</span></td></tr>
- <tr><td class="hw-n">8</td><td class="hw-it">早餐</td><td class="hw-pre">海選後的早餐</td><td class="hw-o21">Fotin</td><td class="hw-o22"><span class="hw-tbc">豆爸、豆媽</span></td><td class="hw-o23"><span class="hw-tbc">豆爸、豆媽</span></td></tr>
+ <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 6a3 3 0 0 1-6 0z"/><path d="M12 12v6M8 21h8"/></svg></span><b>報到、補給與早餐</b><em><i>2 項</i>行政 Grace、活動 豆爸豆媽負責</em></div>
+ <table><thead><tr><th></th><th>準備項目</th><th>要做什麼</th><th>戈21 做法（參考）</th><th>負責的人</th><th>期限與備註</th></tr></thead><tbody>
+ <tr><td class="hw-n">7</td><td class="hw-it">補給品</td><td class="hw-pre">水、運動飲料、水果，列清單附圖</td><td class="hw-o21">湯馬</td><td class="hw-o22"><span class="hw-ok">豆爸、豆媽</span></td><td class="hw-nt">香蕉、運動飲料、礦泉水、小番茄、水杯</td></tr>
+ <tr><td class="hw-n">8</td><td class="hw-it">早餐</td><td class="hw-pre">海選後的早餐</td><td class="hw-o21">Fotin</td><td class="hw-o22"><span class="hw-ok">Amy</span></td><td class="hw-nt">飯糰、豆漿，用訂的</td></tr>
  </tbody></table>
 </div>
 
 <div class="hw-grp">
  <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l2-3h4l2 3"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><b>攝影與宣傳</b><em><i>2 項</i>活動組負責</em></div>
- <table><thead><tr><th></th><th>準備項目</th><th>前置作業</th><th>戈21 做法（參考）</th><th>準備的人（賽前）</th><th>現場的人（當天）</th></tr></thead><tbody>
- <tr><td class="hw-n">3</td><td class="hw-it">攝影</td><td class="hw-pre">起跑、折返、終點的攝影</td><td class="hw-o21">韋志；玉玲</td><td class="hw-o22"><span class="hw-ok">牛浩軒</span></td><td class="hw-o23"><span class="hw-ok">牛浩軒</span></td></tr>
- <tr><td class="hw-n">4</td><td class="hw-it">發新聞稿</td><td class="hw-pre">校友會與 EMBA 辦公室發稿</td><td class="hw-o21">Yvonne</td><td class="hw-o22"><span class="hw-tbc">Sisy</span></td><td class="hw-o23">— 賽後發稿</td></tr>
+ <table><thead><tr><th></th><th>準備項目</th><th>要做什麼</th><th>戈21 做法（參考）</th><th>負責的人</th><th>期限與備註</th></tr></thead><tbody>
+ <tr><td class="hw-n">3</td><td class="hw-it">攝影</td><td class="hw-pre">起跑、折返、終點的攝影 1 人</td><td class="hw-o21">韋志；玉玲</td><td class="hw-o22"><span class="hw-ok">牛浩軒</span></td><td class="hw-nt">學長已介紹專業攝影</td></tr>
+ <tr><td class="hw-n">4</td><td class="hw-it">發新聞稿</td><td class="hw-pre">校友會與 EMBA 辦公室發稿</td><td class="hw-o21">Yvonne</td><td class="hw-o22"><span class="hw-tbc">Jill</span></td><td class="hw-nt">賽後發稿</td></tr>
  </tbody></table>
 </div>
 
 <div class="hw-grp">
  <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>教練與成績</b><em><i>2 項</i>訓練長 星星、祕書長負責</em></div>
- <table><thead><tr><th></th><th>準備項目</th><th>前置作業</th><th>戈21 做法（參考）</th><th>準備的人（賽前）</th><th>現場的人（當天）</th></tr></thead><tbody>
- <tr><td class="hw-n">21</td><td class="hw-it">教練當天分工<span class="hw-new">戈22 新增</span></td><td class="hw-pre">熱身、帶跑、收操</td><td class="hw-o21"></td><td class="hw-o22"><span class="hw-tbc">星星</span> 對口張教練</td><td class="hw-o23"><span class="hw-tbc">張教練</span> 熱身、收操</td></tr>
- <tr><td class="hw-n">20</td><td class="hw-it">成績與分隊公告<span class="hw-new">戈22 新增</span></td><td class="hw-pre">當天公布成績，之後公布分隊</td><td class="hw-o21"></td><td class="hw-o22"><span class="hw-ok">David</span> 公告格式、名冊</td><td class="hw-o23"><span class="hw-tbc">星星</span> 成績 <span class="hw-ok">David</span> 公告</td></tr>
+ <table><thead><tr><th></th><th>準備項目</th><th>要做什麼</th><th>戈21 做法（參考）</th><th>負責的人</th><th>期限與備註</th></tr></thead><tbody>
+ <tr><td class="hw-n">21</td><td class="hw-it">教練當天分工</td><td class="hw-pre">熱身、帶跑、收操</td><td class="hw-o21"></td><td class="hw-o22"><span class="hw-tbc">星星</span></td><td class="hw-nt">確認教練分工</td></tr>
+ <tr><td class="hw-n">20</td><td class="hw-it">成績與分隊公告</td><td class="hw-pre">當天公布成績，之後公布分隊</td><td class="hw-o21"></td><td class="hw-o22"><span class="hw-ok">星星</span></td><td class="hw-nt">星星學長公布</td></tr>
  </tbody></table>
 </div>
 
-<p class="hw-src">項次 1 到 16 來自戈21 海選「前置工作與人員安排」，17、18、20、21 是戈22 新增（第 19 項醫療已取消），24、25 是從第 10 項拆出來的帳篷與號碼布。「戈21 做法」欄先寫負責人，分號後是執行人員。「準備的人」是賽前把東西備好的人，「現場的人」是當天做的人。綠色是已經認領的人，藍色是祕書長先排的人選、還沒跟本人確認，確認後轉綠。還缺人手的五項（急救證照 2 位、折返點 2 位、前導腳踏車 3 位、配速員三組、補給站 2 位）請學長姊在 LINE 群認領。更新日 2026-12-20</p>
+<h3 class="mh hw-h">二、當天配置<small class="hw-hs">海選當天的現場位子，照地點</small></h3>
+
+<div class="hw-grp">
+ <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><b>報到桌</b><em><i>6 項</i>05:30 報到開始</em></div>
+ <table><thead><tr><th></th><th>項目</th><th>現場任務</th><th>時段</th><th>負責的人</th><th>備註</th></tr></thead><tbody>
+ <tr><td class="hw-n">18</td><td class="hw-it">報名表單及收錢</td><td class="hw-pre">現場補收費</td><td class="hw-tm">05:30 報到</td><td class="hw-o23"><span class="hw-tbc">Jessie</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">9</td><td class="hw-it">海選衣服</td><td class="hw-pre">發衣服（同第 16 項）</td><td class="hw-tm">05:30 報到</td><td class="hw-o23"><span class="hw-tbc">Sam</span></td><td class="hw-nt">Vinka 當天不在</td></tr>
+ <tr><td class="hw-n">25</td><td class="hw-it">號碼布加晶片</td><td class="hw-pre">發號碼布（同第 16 項）</td><td class="hw-tm">05:30 報到</td><td class="hw-o23"><span class="hw-tbc">Sam</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">16</td><td class="hw-it">報到、發衣服人員</td><td class="hw-pre">報到桌</td><td class="hw-tm">05:30 報到</td><td class="hw-o23"><span class="hw-tbc">Grace</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">16</td><td class="hw-it">報到、發衣服人員</td><td class="hw-pre">發衣服與號碼布</td><td class="hw-tm">05:30 報到</td><td class="hw-o23"><span class="hw-tbc">Sam</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">16</td><td class="hw-it">報到、發衣服人員</td><td class="hw-pre">收費</td><td class="hw-tm">05:30 報到</td><td class="hw-o23"><span class="hw-tbc">Jessie</span></td><td class="hw-nt"></td></tr>
+ </tbody></table>
+</div>
+
+<div class="hw-grp">
+ <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg></span><b>起點</b><em><i>5 項</i>06:00 熱身、06:15 起跑</em></div>
+ <table><thead><tr><th></th><th>項目</th><th>現場任務</th><th>時段</th><th>負責的人</th><th>備註</th></tr></thead><tbody>
+ <tr><td class="hw-n">17</td><td class="hw-it">場地</td><td class="hw-pre">場地總管</td><td class="hw-tm">全程</td><td class="hw-o23"><span class="hw-tbc">星星</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">2</td><td class="hw-it">鳴槍的道具</td><td class="hw-pre">交給致詞的長官鳴槍</td><td class="hw-tm">06:15 起跑</td><td class="hw-o23"><span class="hw-tbc">星星</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">10</td><td class="hw-it">計時廠商</td><td class="hw-pre">計時與眾點資訊對口</td><td class="hw-tm">全程</td><td class="hw-o23"><span class="hw-tbc">星星</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">24</td><td class="hw-it">帳篷兩頂</td><td class="hw-pre">搭與收帳篷</td><td class="hw-tm">05:30 報到</td><td class="hw-o23"><span>待認領</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">21</td><td class="hw-it">教練當天分工</td><td class="hw-pre">熱身、收操</td><td class="hw-tm">06:00 熱身</td><td class="hw-o23"><span>待認領</span></td><td class="hw-nt"></td></tr>
+ </tbody></table>
+</div>
+
+<div class="hw-grp">
+ <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M10 9l-2-3h3"/></svg></span><b>賽道</b><em><i>7 項</i>起跑後到終點</em></div>
+ <table><thead><tr><th></th><th>項目</th><th>現場任務</th><th>時段</th><th>負責的人</th><th>備註</th></tr></thead><tbody>
+ <tr><td class="hw-n">13</td><td class="hw-it">騎腳踏車</td><td class="hw-pre">前導與機動腳踏車</td><td class="hw-tm">06:15 起跑</td><td class="hw-o23"><span>待認領 3 位</span></td><td class="hw-nt">學長姊</td></tr>
+ <tr><td class="hw-n">15</td><td class="hw-it">配速氣球</td><td class="hw-pre">帶一組配速（5、6、7 分速各一組）</td><td class="hw-tm">06:15 起跑</td><td class="hw-o23"><span class="hw-tbc">Grace</span></td><td class="hw-nt">B 組由 Grace 帶，Vinka 當天不在</td></tr>
+ <tr><td class="hw-n">15</td><td class="hw-it">配速氣球</td><td class="hw-pre">帶一組配速（5、6、7 分速各一組）</td><td class="hw-tm">06:15 起跑</td><td class="hw-o23"><span class="hw-tbc">Sandy</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">15</td><td class="hw-it">配速氣球</td><td class="hw-pre">帶一組配速（5、6、7 分速各一組）</td><td class="hw-tm">06:15 起跑</td><td class="hw-o23"><span class="hw-tbc">David</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">15</td><td class="hw-it">配速氣球</td><td class="hw-pre">配速員</td><td class="hw-tm">06:15 起跑</td><td class="hw-o23"><span class="hw-tbc">Jessie</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">15</td><td class="hw-it">配速氣球</td><td class="hw-pre">其他配速員</td><td class="hw-tm">06:15 起跑</td><td class="hw-o23"><span>待認領</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">3</td><td class="hw-it">攝影</td><td class="hw-pre">起跑、折返、終點攝影</td><td class="hw-tm">全程</td><td class="hw-o23"><span class="hw-ok">牛浩軒</span></td><td class="hw-nt"></td></tr>
+ </tbody></table>
+</div>
+
+<div class="hw-grp">
+ <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><path d="M7 20V9a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v3"/><path d="M14 9l3 3 3-3"/></svg></span><b>折返點</b><em><i>3 項</i>6 公里處</em></div>
+ <table><thead><tr><th></th><th>項目</th><th>現場任務</th><th>時段</th><th>負責的人</th><th>備註</th></tr></thead><tbody>
+ <tr><td class="hw-n">14</td><td class="hw-it">醫藥箱</td><td class="hw-pre">折返點箱</td><td class="hw-tm">折返點</td><td class="hw-o23"><span>待認領</span></td><td class="hw-nt">交第 12 項折返點人員</td></tr>
+ <tr><td class="hw-n">11</td><td class="hw-it">折返點（橡皮圈）</td><td class="hw-pre">發折返信物</td><td class="hw-tm">折返點</td><td class="hw-o23"><span>待認領</span></td><td class="hw-nt">由第 12 項折返點人員做</td></tr>
+ <tr><td class="hw-n">12</td><td class="hw-it">折返點工作人員</td><td class="hw-pre">折返點發信物、計時</td><td class="hw-tm">折返點</td><td class="hw-o23"><span>待認領 2 位</span></td><td class="hw-nt">學長姊</td></tr>
+ </tbody></table>
+</div>
+
+<div class="hw-grp">
+ <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><path d="M9 3h6v3l1 2v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l1-2z"/><path d="M8 13h8"/></svg></span><b>補給站</b><em><i>3 項</i>賽道中段</em></div>
+ <table><thead><tr><th></th><th>項目</th><th>現場任務</th><th>時段</th><th>負責的人</th><th>備註</th></tr></thead><tbody>
+ <tr><td class="hw-n">6</td><td class="hw-it">補給人員</td><td class="hw-pre">補給站</td><td class="hw-tm">全程</td><td class="hw-o23"><span class="hw-tbc">Melody</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">6</td><td class="hw-it">補給人員</td><td class="hw-pre">補給站</td><td class="hw-tm">全程</td><td class="hw-o23"><span>待認領 2 位</span></td><td class="hw-nt">學長姊</td></tr>
+ <tr><td class="hw-n">7</td><td class="hw-it">補給品</td><td class="hw-pre">補給品到場、擺站</td><td class="hw-tm">05:30 報到</td><td class="hw-o23"><span class="hw-tbc">豆爸、豆媽</span></td><td class="hw-nt"></td></tr>
+ </tbody></table>
+</div>
+
+<div class="hw-grp">
+ <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>終點</b><em><i>5 項</i>08:00 起</em></div>
+ <table><thead><tr><th></th><th>項目</th><th>現場任務</th><th>時段</th><th>負責的人</th><th>備註</th></tr></thead><tbody>
+ <tr><td class="hw-n">1</td><td class="hw-it">AED 工作人員</td><td class="hw-pre">急救證照人員</td><td class="hw-tm">全程</td><td class="hw-o23"><span>待認領 2 位</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">14</td><td class="hw-it">醫藥箱</td><td class="hw-pre">終點箱</td><td class="hw-tm">全程</td><td class="hw-o23"><span class="hw-tbc">Sandy</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">8</td><td class="hw-it">早餐</td><td class="hw-pre">海選後的早餐</td><td class="hw-tm">08:00 終點</td><td class="hw-o23"><span class="hw-tbc">豆爸、豆媽</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">20</td><td class="hw-it">成績與分隊公告</td><td class="hw-pre">成績</td><td class="hw-tm">08:00 終點</td><td class="hw-o23"><span class="hw-tbc">星星</span></td><td class="hw-nt"></td></tr>
+ <tr><td class="hw-n">20</td><td class="hw-it">成績與分隊公告</td><td class="hw-pre">公告</td><td class="hw-tm">08:30 說明</td><td class="hw-o23"><span>待認領</span></td><td class="hw-nt"></td></tr>
+ </tbody></table>
+</div>
+
+<p class="hw-src">兩段都照學長姊共同編輯的試算表整理，項次沿用戈21 海選「前置工作與人員安排」的編號（17、18、20、21 是戈22 新增，24、25 是從第 10 項拆出來的帳篷與號碼布）。綠色是本人已認領，藍色是祕書長先排的人選、還沒跟本人確認，紅色虛線是還沒有人。當天還缺的人手：急救證照 2 位、折返點 2 位、前導腳踏車 3 位、補給站 2 位、配速員與搭收帳篷，請學長姊在試算表或 LINE 群認領。更新日 2026-12-22</p>
 <p class="hx-src">日期、費用與報名方式都還沒有定案，以本頁與 LINE 群通知為準。路線沿用戈21 海選（2026/3/1）。</p>
-<div class="foot"><span>政大 EMBA 戈22 ｜ 2026-12-20</span><span></span></div>
+<div class="foot"><span>政大 EMBA 戈22 ｜ 2026-12-22</span><span></span></div>
 </section>
 <section class="slide" id="week" data-g="week">
 <p class="kicker"><span class="tag2 t-blue">每週訓練時間</span>1／7　接下來的訓練</p>
