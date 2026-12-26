@@ -7,7 +7,7 @@ import pathlib, re, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IDX = ROOT / "index.html"
-DATE = "2026-12-22"
+DATE = "2026-12-26"
 
 # ---------- 前期準備（試算表 12/21 晚） ----------
 # (項次, 分區, 準備項目, 要做什麼, 戈21 做法, 工作人員, 狀態, 完成期限, 備註)
@@ -66,6 +66,32 @@ ONSITE = [
     (20, "成績與分隊公告", "成績", "08:00 終點", "終點", "星星", "待認領", "", ""),
     (20, "成績與分隊公告", "公告", "08:30 說明", "終點", "", "待認領", "", ""),
 ]
+
+# ---------- 當天分組（祕書長 2026-12-26：7 組各有組長；抄自 09_海選當天流程/dayplan.py 的 GROUPS，急救兩位不寫姓名） ----------
+# (編號, 組名, 做什麼, 組長, 其他組員, 備註)
+GROUPS = [
+    (1, "報到服務組", "對名冊、發衣服與裝備、現場收費、加購品", "Grace", ["Melody", "Amy", "吳嘉惠", "Rebecca"], "人數暫定 5 人，組內分工由組長決定"),
+    (2, "場地器材組", "搭收帳篷、擺收桌子", "George 王禮聲", ["BC", "Roger", "江渝"], "怎麼組裝、人員怎麼分配由組長決定"),
+    (3, "賽道計時組", "折返點發手環、終點記錄跑回來的次序、計時廠商對口", "星星", ["阿牛", "Allison"], "折返點還缺 1 位"),
+    (4, "補給組", "補給站、搬運早餐、完賽補水與早餐", "豆爸", ["豆媽", "Sam"], "Sam 負責搬運早餐"),
+    (5, "醫療安全組", "醫療站、AED、急救", "Michelle", ["兩位急救證照朋友"], ""),
+    (6, "典禮紀錄組", "主持、致詞與接待長官、攝影", "Sandy", ["Alfred"], "Sandy 當主持人；攝影待確認"),
+    (7, "領跑組", "領跑、配速", "Jessie", [], "前導腳踏車還缺 1 位"),
+]
+GROUPS_DATE = "2026-12-26"
+
+
+def build_groups():
+    head = "<th></th><th>組別</th><th>做什麼</th><th>組長</th><th>組員</th><th>備註</th>"
+    rows = []
+    for n, name, what, lead, mem, note in GROUPS:
+        m = "".join(f'<span class="hw-tbc">{esc(x)}</span>' for x in mem)
+        rows.append(f' <tr><td class="hw-n">{n}</td><td class="hw-it">{esc(name)}</td><td class="hw-pre">{esc(what)}</td>'
+                    f'<td class="hw-o22"><span class="hw-ok">{esc(lead)}</span></td><td class="hw-o23">{m}</td><td class="hw-nt">{esc(note)}</td></tr>')
+    return ('<div class="hw-grp hw-team">\n <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24">' + ICON["起點"] + '</svg></span>'
+            f'<b>當天分 {len(GROUPS)} 組</b><em><i>{len(GROUPS)} 組</i>每組一位組長，祕書長做總控</em></div>\n'
+            f' <table><thead><tr>{head}</tr></thead><tbody>\n' + "\n".join(rows) + '\n </tbody></table>\n</div>')
+
 
 ICON = {
     "報名與海選衣服": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/>',
@@ -149,11 +175,15 @@ NEW = f'''<h3 class="vh" id="hxwork">海選的工作分配<small>依共同編輯
  <div class="hw-need"><b>{open_slots}</b><span>個位子還沒有人</span></div>
 </div>
 
+<h3 class="mh hw-h">海選當天分組<small class="hw-hs">{GROUPS_DATE} 定：當天工作人員分 {len(GROUPS)} 組，組內怎麼分工由組長決定；當天的人以這張為準</small></h3>
+
+{build_groups()}
+
 <h3 class="mh hw-h">一、前期準備<small class="hw-hs">賽前把東西備好的人，照分區</small></h3>
 
 {build_prep()}
 
-<h3 class="mh hw-h">二、當天配置<small class="hw-hs">海選當天的現場位子，照地點</small></h3>
+<h3 class="mh hw-h">二、當天配置<small class="hw-hs">海選當天的現場位子，照地點（12/21 的舊版，還沒照分組更新）</small></h3>
 
 {build_onsite()}
 
@@ -178,6 +208,10 @@ if ".hw-hs{" not in s:
                   ' .hw-grp td.hw-nt{margin-top:4px}\n}')
     s = s.replace(' .hw-grp td.hw-o22:before{content:"準備 ";color:var(--mute);font-size:14px}',
                   ' .hw-grp td.hw-o22:before{content:"負責 ";color:var(--mute);font-size:14px}')
+
+if ".hw-team td.hw-o22:before" not in s:
+    s = s.replace(".hw-h small.hw-hs{", ".hw-team td.hw-o23 span{margin:0 4px 3px 0}\n.hw-h small.hw-hs{", 1)
+    s = s.replace(' .hw-grp td.hw-tm:before{content:"時段：";color:var(--mute)}', ' .hw-grp td.hw-tm:before{content:"時段：";color:var(--mute)}\n .hw-team td.hw-o22:before{content:"組長 "}\n .hw-team td.hw-o23:before{content:"組員 "}', 1)
 
 # 海選頁尾日期
 s = re.sub(r'(<section class="slide" id="hx" data-g="hx">.*?<div class="foot"><span>政大 EMBA 戈22 ｜ )\d{4}-\d{2}-\d{2}', lambda mm: mm.group(1) + DATE, s, count=1, flags=re.S)
