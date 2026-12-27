@@ -187,7 +187,7 @@ def build_onsite():
 need_total = sum(int(r[7]) for r in ONSITE if r[7])
 open_slots = sum(1 for r in ONSITE if not r[5].strip())
 
-NEW = f'''<h3 class="vh" id="hxwork">海選的工作分配<small>依共同編輯表，分前期準備與當天配置</small></h3>
+NEW = f'''<h3 class="vh hw-top">海選的工作分配<small>依共同編輯表，分前期準備與當天配置</small></h3>
 <div class="hw-sum">
  <div><b>{len(PREP)}</b><span>項前期準備</span></div>
  <div><b>{len(ONSITE)}</b><span>個當天位子</span></div>
@@ -211,7 +211,7 @@ NEW = f'''<h3 class="vh" id="hxwork">海選的工作分配<small>依共同編輯
 <p class="hw-src">兩段都照學長姊共同編輯的試算表整理，項次沿用戈21 海選「前置工作與人員安排」的編號（17、18、20、21 是戈22 新增，24、25 是從第 10 項拆出來的帳篷與號碼布）。綠色是本人已認領，藍色是祕書長先排的人選、還沒跟本人確認，紅色虛線是還沒有人。當天還缺的人手：急救證照 2 位、折返點 2 位、前導腳踏車 3 位、補給站 2 位、配速員與搭收帳篷，請學長姊在試算表或 LINE 群認領。更新日 {DATE}</p>'''
 
 s = IDX.read_text(encoding="utf-8")
-m = re.search(r'<h3 class="vh" id="hxwork">.*?<p class="hw-src">.*?</p>', s, re.S)
+m = re.search(r'<h3 class="vh hw-top">.*?<p class="hw-src">.*?</p>', s, re.S)
 assert m, "hxwork block not found"
 s = s[:m.start()] + NEW + s[m.end():]
 
@@ -239,6 +239,6 @@ if ".hw-team td.hw-o22:before" not in s:
     s = s.replace(' .hw-grp td.hw-tm:before{content:"時段：";color:var(--mute)}', ' .hw-grp td.hw-tm:before{content:"時段：";color:var(--mute)}\n .hw-team td.hw-o22:before{content:"組長 "}\n .hw-team td.hw-o23:before{content:"組員 "}', 1)
 
 # 海選頁尾日期
-s = re.sub(r'(<section class="slide" id="hx" data-g="hx">.*?<div class="foot"><span>政大 EMBA 戈22 ｜ )\d{4}-\d{2}-\d{2}', lambda mm: mm.group(1) + DATE, s, count=1, flags=re.S)
+s = re.sub(r'(<section class="slide" id="hxwork" data-g="hxwork">.*?<div class="foot"><span>政大 EMBA 戈22 ｜ )\d{4}-\d{2}-\d{2}', lambda mm: mm.group(1) + DATE, s, count=1, flags=re.S)
 IDX.write_text(s, encoding="utf-8")
 print("ok", len(PREP), "prep", len(ONSITE), "onsite", "open", open_slots, "need", need_total)
