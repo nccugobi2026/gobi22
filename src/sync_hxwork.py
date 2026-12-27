@@ -79,6 +79,21 @@ GROUPS = [
     (7, "領跑組", "鳴槍、領跑、配速", "Jessie", ["星星"], "星星同時是賽道計時組組長；前導腳踏車還缺 1 位"),
 ]
 GROUPS_DATE = "2026-12-26"
+# 場地器材清點（祕書長 2026-12-27；抄自 dayplan.py 的 EQUIP）：(器材, 需要, 已有, 說明)
+EQUIP_DATE = "2026-12-27"
+EQUIP = [("大帳（3×3）", 3, 2, "一頂在學校，一頂 KK 學長帶來"), ("小帳", 1, 1, ""), ("桌子", 5, 2, ""), ("椅子", 8, 8, "")]
+
+
+def build_equip():
+    head = "<th></th><th>器材</th><th>需要</th><th>已有</th><th>還缺</th><th>說明</th>"
+    rows = []
+    for i, (a, n, h, note) in enumerate(EQUIP, 1):
+        lack = f'<span>缺 {n - h}</span>' if n > h else '<span class="hw-ok">夠</span>'
+        rows.append(f' <tr><td class="hw-n">{i}</td><td class="hw-it">{esc(a)}</td><td class="hw-pre">需要 {n}</td><td class="hw-pre">已有 {h}</td>'
+                    f'<td class="hw-o22">{lack}</td><td class="hw-nt">{esc(note)}</td></tr>')
+    return ('<div class="hw-grp hw-eq">\n <div class="hw-gh"><span class="hw-ic"><svg viewBox="0 0 24 24">' + ICON["起點"] + '</svg></span>'
+            f'<b>場地器材</b><em><i>{len(EQUIP)} 項</i>{EQUIP_DATE} 清點</em></div>\n'
+            f' <table><thead><tr>{head}</tr></thead><tbody>\n' + "\n".join(rows) + '\n </tbody></table>\n</div>')
 # 各組顏色（深、淺），同 dayplan.py 的 GROUP_COLORS
 GROUP_COLORS = {1: ("F6C99B", "FDF0E1"), 2: ("C5DBA4", "F0F5E6"), 3: ("B3D0EE", "EAF2FA"), 4: ("A9DAD1", "E6F4F1"),
                 5: ("F1B5AF", "FBE9E7"), 6: ("CFBCE6", "F1EAF7"), 7: ("D6CBB8", "F3EFE8")}
@@ -183,6 +198,8 @@ NEW = f'''<h3 class="vh" id="hxwork">海選的工作分配<small>依共同編輯
 
 {build_groups()}
 
+{build_equip()}
+
 <h3 class="mh hw-h">一、前期準備<small class="hw-hs">賽前把東西備好的人，照分區</small></h3>
 
 {build_prep()}
@@ -213,6 +230,8 @@ if ".hw-hs{" not in s:
     s = s.replace(' .hw-grp td.hw-o22:before{content:"準備 ";color:var(--mute);font-size:14px}',
                   ' .hw-grp td.hw-o22:before{content:"負責 ";color:var(--mute);font-size:14px}')
 
+if ".hw-eq td.hw-o22:before" not in s:
+    s = s.replace(' .hw-grp td.hw-tm:before{content:"時段：";color:var(--mute)}', ' .hw-grp td.hw-tm:before{content:"時段：";color:var(--mute)}\n .hw-eq td.hw-o22:before{content:"還缺 "}', 1)
 if ".hw-gn{" not in s:
     s = s.replace(".hw-h small.hw-hs{", ".hw-gn{display:inline-block;border-radius:6px;padding:2px 10px;color:#2B1F14}\n.hw-h small.hw-hs{", 1)
 if ".hw-team td.hw-o22:before" not in s:
