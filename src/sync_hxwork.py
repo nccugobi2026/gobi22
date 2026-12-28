@@ -43,7 +43,7 @@ ONSITE = [
     (16, "報到、發衣服人員", "發衣服與號碼布", "05:30 報到", "報到桌", "Sam", "待認領", "", ""),
     (16, "報到、發衣服人員", "收費", "05:30 報到", "報到桌", "Jessie", "待認領", "", ""),
     (17, "場地", "場地總管", "全程", "起點", "星星", "待認領", "", ""),
-    (2, "鳴槍的道具", "交給致詞的長官鳴槍", "06:15 起跑", "起點", "星星", "待認領", "", ""),
+    (2, "鳴槍的道具", "交給致詞的長官鳴槍", "07:30 起跑", "起點", "Sandy", "待認領", "", "Sandy 是致詞主持"),
     (10, "計時廠商", "計時與眾點資訊對口", "全程", "起點", "星星", "待認領", "", ""),
     (24, "帳篷及桌椅", "搭與收帳篷、桌椅", "05:30 報到", "起點", "", "待認領", "", ""),
     (21, "教練當天分工", "熱身、收操", "06:00 熱身", "起點", "", "待認領", "", ""),
@@ -153,7 +153,7 @@ def group_html(title, sub, rows_html, head, icon):
 
 def build_prep():
     order = ["報名與海選衣服", "醫療與安全", "起跑與賽道", "報到、補給與早餐", "攝影與宣傳", "教練與成績"]
-    head = "<th></th><th>準備項目</th><th>要做什麼</th><th>戈21 做法（參考）</th><th>負責的人</th><th>期限與備註</th>"
+    head = "<th></th><th>準備項目</th><th>要做什麼</th><th>負責的人</th><th>期限與備註</th>"
     out = []
     for g in order:
         rows = []
@@ -164,7 +164,7 @@ def build_prep():
             note2 = "" if note == "戈22 新增" else note
             extra = "<br>".join(x for x in [("期限 " + due) if due else "", note2] if x)
             rows.append(f' <tr><td class="hw-n">{n}</td><td class="hw-it">{esc(item)}{tag}</td><td class="hw-pre">{esc(what)}</td>'
-                        f'<td class="hw-o21">{esc(g21)}</td><td class="hw-o22">{chip(who, st)}</td><td class="hw-nt">{esc(extra).replace("&lt;br&gt;", "<br>")}</td></tr>')
+                        f'<td class="hw-o22">{chip(who, st)}</td><td class="hw-nt">{esc(extra).replace("&lt;br&gt;", "<br>")}</td></tr>')
         out.append(group_html(g, OWNER[g], rows, head, ICON[g]))
     return "\n\n".join(out)
 
